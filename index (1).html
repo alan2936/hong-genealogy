@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《洪氏祖譜・柏埔堂》數位家族誌｜陳政宇家族典藏版</title>
+  <style>
+    :root {
+      --bg-paper: #FAF6EF;
+      --bg-card: #FFFDF9;
+      --bg-subtle: #F3ECE0;
+      --ink-primary: #2C2621;
+      --ink-secondary: #5C5248;
+      --ink-muted: #8A7E72;
+      --vermilion: #9E2A2B;
+      --vermilion-soft: #F9EAE9;
+      --gold: #B0852B;
+      --gold-soft: #FBF4E3;
+      --teal: #2D6A6A;
+      --teal-soft: #E8F3F2;
+      --indigo: #3B556E;
+      --indigo-soft: #ECF2F7;
+      --border: #E5D9C5;
+      --border-strong: #D1C0A5;
+      --shadow-sm: 0 2px 8px rgba(44, 38, 33, 0.05);
+      --shadow-md: 0 6px 20px rgba(44, 38, 33, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "STSong", Georgia, serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(176, 133, 43, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, #FAF6EF 0%, #F5EEE2 100%);
+      background-size: 24px 24px, 100% 100%;
+      color: var(--ink-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 239, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(44, 38, 33, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 18px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .seal-badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 2px solid var(--vermilion);
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--vermilion);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.15;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      justify-items: center;
+      padding: 3px;
+      box-shadow: inset 0 0 0 1px rgba(158, 42, 43, 0.18);
+      user-select: none;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--vermilion);
+      color: #FFFDF9;
+      box-shadow: 0 3px 10px rgba(158, 42, 43, 0.24);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Badges & Source Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+
+    .tag-paper {
+      background: var(--gold-soft);
+      color: #8A6418;
+      border: 1px solid rgba(176, 133, 43, 0.3);
+    }
+
+    .tag-research {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(45, 106, 106, 0.3);
+    }
+
+    .tag-digital {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+      border: 1px solid rgba(158, 42, 43, 0.28);
+    }
+
+    /* Section Headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 28px 0 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--vermilion);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--vermilion), var(--gold), var(--teal));
+    }
+
+    .hero-motto {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      text-align: center;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .hero-intro {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      margin: 0 auto 22px;
+      text-align: justify;
+    }
+
+    .hero-intro strong {
+      color: var(--vermilion);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .stat-desc {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stat-num.red { color: var(--vermilion); }
+    .stat-num.gold { color: var(--gold); }
+    .stat-num.teal { color: var(--teal); }
+
+    .stat-num span {
+      font-size: 0.95rem;
+      margin-left: 2px;
+    }
+
+    /* Legend Bar */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Accordion Stories */
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s;
+    }
+
+    .story-card.open {
+      border-color: var(--border-strong);
+    }
+
+    .story-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .story-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .story-chevron {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      transition: transform 0.25s ease;
+    }
+
+    .story-card.open .story-chevron {
+      transform: rotate(180deg);
+      color: var(--vermilion);
+    }
+
+    .story-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .story-card.open .story-body {
+      display: block;
+      padding-top: 14px;
+    }
+
+    .story-body p + p {
+      margin-top: 10px;
+    }
+
+    /* Notable Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .figure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .figure-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .figure-name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .figure-gen {
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .figure-role {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .figure-desc {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Ancestral Precepts (祖訓) */
+    .precept-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FBF5E8 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .precept-quote {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--ink-primary);
+      letter-spacing: 0.08em;
+      line-height: 2;
+      text-align: center;
+      padding: 14px 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 12px 0 16px;
+    }
+
+    .precept-note {
+      background: rgba(255, 255, 255, 0.75);
+      border-left: 3px solid var(--vermilion);
+      padding: 12px 15px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Migration Map */
+    .map-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-primary {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFDF9;
+    }
+
+    .btn-primary:hover {
+      background: #842122;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFDF9;
+    }
+
+    .btn-teal:hover {
+      background: #235555;
+    }
+
+    .svg-map-container {
+      width: 100%;
+      background: linear-gradient(180deg, #F2ECE0 0%, #E7EEF2 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .svg-map {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .map-node circle.outer {
+      transition: all 0.25s ease;
+    }
+
+    .map-node.active circle.outer {
+      fill: var(--vermilion);
+      r: 11;
+    }
+
+    .map-info-card {
+      margin-top: 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .map-step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .step-pill {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFDF9;
+    }
+
+    /* Lineage Table & Cards */
+    .research-banner {
+      background: var(--teal-soft);
+      border: 1px solid rgba(45, 106, 106, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .research-banner h3 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--teal);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .research-banner p {
+      font-size: 0.87rem;
+      color: #264848;
+      line-height: 1.65;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 9px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--bg-card);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 3px rgba(158, 42, 43, 0.1);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFDF9;
+    }
+
+    .lineage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lineage-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .lineage-item.highlight {
+      border-left: 4px solid var(--vermilion);
+      background: linear-gradient(90deg, #FFFBF7 0%, #FFFDF9 100%);
+    }
+
+    .lineage-row {
+      display: grid;
+      grid-template-columns: 128px 130px 140px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .lineage-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+      }
+      .lineage-gen-col {
+        grid-column: 1 / 2;
+      }
+      .lineage-action-col {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+      }
+      .lineage-name-col {
+        grid-column: 1 / 3;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .lineage-spouse-col {
+        grid-column: 1 / 3;
+        font-size: 0.84rem;
+      }
+      .lineage-note-col {
+        grid-column: 1 / 3;
+        font-size: 0.84rem;
+      }
+    }
+
+    .gen-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .gen-badge.branch {
+      background: var(--gold-soft);
+      color: #8A6418;
+    }
+
+    .gen-badge.modern {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+    }
+
+    .lineage-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .lineage-item.highlight .lineage-name {
+      color: var(--vermilion);
+    }
+
+    .lineage-total {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .lineage-spouse {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .lineage-note {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .bio-toggle {
+      border: 1px solid rgba(45, 106, 106, 0.35);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .bio-toggle:hover {
+      background: var(--teal);
+      color: #FFF;
+    }
+
+    .bio-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--teal-soft);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--teal);
+      font-size: 0.86rem;
+      color: #244747;
+      line-height: 1.7;
+    }
+
+    .lineage-item.bio-open .bio-panel {
+      display: block;
+    }
+
+    /* Interactive Family Tree */
+    .tree-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .tree-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tree-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tree-ul {
+      list-style: none;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .tree-ul.root-ul {
+      padding-left: 0;
+    }
+
+    .tree-li {
+      position: relative;
+      margin: 8px 0;
+    }
+
+    .tree-li.collapsed > .tree-ul {
+      display: none;
+    }
+
+    .node-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .tree-toggle {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tree-toggle:hover {
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+    }
+
+    .tree-toggle.leaf {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .child-count {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .tree-ul:not(.root-ul) > .tree-li::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--border-strong);
+    }
+
+    .tree-ul:not(.root-ul) > .tree-li:last-child::before {
+      height: 22px;
+    }
+
+    .tree-ul:not(.root-ul) > .tree-li::after {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 22px;
+      width: 14px;
+      height: 1.5px;
+      background: var(--border-strong);
+    }
+
+    .node-card {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      max-width: 100%;
+    }
+
+    .node-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .node-card.direct {
+      background: linear-gradient(135deg, #FFFBF5 0%, #FDF2F2 100%);
+      border: 1.5px solid var(--vermilion);
+      box-shadow: 0 2px 10px rgba(158, 42, 43, 0.12);
+    }
+
+    .node-gen {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .node-card.direct .node-gen {
+      background: var(--vermilion);
+      color: #FFF;
+    }
+
+    .node-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+    }
+
+    .node-spouse {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .node-note {
+      font-size: 0.76rem;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Generation Poem (昭穆字輩) */
+    .poem-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .poem-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+    }
+
+    .poem-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .poem-cell:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .poem-cell.matched {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .poem-cell.highlight-me {
+      border: 1.5px solid var(--vermilion);
+      background: var(--vermilion-soft);
+    }
+
+    .poem-cell.selected {
+      box-shadow: 0 0 0 3px rgba(158, 42, 43, 0.25);
+    }
+
+    .poem-gen {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .poem-char {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .poem-cell.highlight-me .poem-char {
+      color: var(--vermilion);
+    }
+
+    .poem-who {
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      min-height: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poem-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 38, 33, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--ink-primary);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+    }
+
+    .modal-divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 16px 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+    }
+
+    .site-footer strong {
+      font-family: var(--font-serif);
+      color: var(--ink-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="seal-badge" aria-label="柏埔洪氏印記">
+          <span>柏</span><span>埔</span><span>洪</span><span>氏</span>
+        </div>
+        <div class="brand-text">
+          <h1>《洪氏祖譜・柏埔堂》</h1>
+          <p>陳政宇家族典藏版・獻給陳星彤</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="origin" role="tab">家族源流</button>
+        <button class="nav-tab" data-tab="map" role="tab">遷徙地圖</button>
+        <button class="nav-tab" data-tab="lineage" role="tab">直系世系</button>
+        <button class="nav-tab" data-tab="tree" role="tab">完整家族樹</button>
+        <button class="nav-tab" data-tab="poem" role="tab">昭穆字輩</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- TAB 1: 家族源流 -->
+    <section id="tab-origin" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-motto">燉煌發脈・鄱陽傳芳・柏埔開基・彰化芳苑落地生根</div>
+        <p class="hero-intro">
+          這是一份跨越一千八百餘年的家族記憶，從東漢避禍改姓、唐宋鄱陽文脈、南宋入閩開基，到清代渡海來台定居彰化芳苑，最終延續至現代的你我。謹以此數位家族誌典藏紙本祖譜與正史文獻考證，獻給親愛的女兒<strong>陳星彤</strong>，願妳知曉來處、心懷根源。
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div>
+              <div class="stat-label">東漢共普至今</div>
+              <div class="stat-desc">陳政宇第 67 世・陳星彤第 68 世</div>
+            </div>
+            <div class="stat-num red">68<span>世</span></div>
+          </div>
+          <div class="stat-box">
+            <div>
+              <div class="stat-label">紙本祖譜記載</div>
+              <div class="stat-desc">唐代洪峎 1 世至陳星彤第 44 世</div>
+            </div>
+            <div class="stat-num gold">44<span>世</span></div>
+          </div>
+          <div class="stat-box">
+            <div>
+              <div class="stat-label">十九分支傳承</div>
+              <div class="stat-desc">同安柏埔開基祖洪公植 1 世至今</div>
+            </div>
+            <div class="stat-num teal">27<span>世</span></div>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span>史料來源標示：</span>
+          <span class="tag tag-paper">紙本祖譜</span>
+          <span>家藏《洪氏祖譜》原始記載</span>
+          <span class="tag tag-research">文獻考證</span>
+          <span>《宋史》與各地《敦煌堂洪氏宗譜》考據</span>
+          <span class="tag tag-digital">數位補錄</span>
+          <span>現代家族成員補齊</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">家族歷史典故</h2>
+      <p class="section-subtitle">點擊下方卡片展開閱讀，認識跨越千年的五段重要傳承故事</p>
+
+      <div class="story-list" id="storyList"></div>
+
+      <h2 class="section-title">柏埔堂同宗歷史名人錄 <span class="tag tag-research">文獻考證</span></h2>
+      <p class="section-subtitle">同為十八世祖洪公植（十九郎）柏埔支派後裔，歷代人才輩出</p>
+
+      <div class="figures-grid">
+        <div class="figure-card">
+          <div class="figure-head">
+            <span class="figure-name">洪朝選</span>
+            <span class="figure-gen">柏埔 12 世</span>
+          </div>
+          <div class="figure-role">明代嘉靖進士・刑部左侍郎</div>
+          <p class="figure-desc">
+            字汝尹，號芳洲，明代著名清官，為官剛直不阿、不畏權貴。後因得罪內閣首輔張居正遭構陷被害，萬曆年間沉冤得雪並獲朝廷平反追贈，為同安柏埔洪氏最受敬仰的先賢之一。
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-head">
+            <span class="figure-name">洪邦光</span>
+            <span class="figure-gen">柏埔 13 世</span>
+          </div>
+          <div class="figure-role">明代隆慶進士・官至按察使</div>
+          <p class="figure-desc">
+            明隆慶年間登進士第，歷任多地要職並官至按察使，以政聲清廉、治績卓著載入地方志，見證柏埔洪氏在明代科舉仕宦的鼎盛時期。
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-head">
+            <span class="figure-name">洪福增</span>
+            <span class="figure-gen">柏埔 21 世</span>
+          </div>
+          <div class="figure-role">近代台灣法學家・軍事法庭庭長</div>
+          <p class="figure-desc">
+            近代台灣重要法律學者與司法界前輩。二戰結束後，曾奉命參與組織軍事法庭，負責審判日本最後一任台灣總督安藤利吉，在台灣現代法制史上留下重要一頁。
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">敦煌堂洪氏傳統祖訓 <span class="tag tag-research">文獻考證</span></h2>
+      <p class="section-subtitle">流傳於敦煌堂洪氏宗族的家風遺訓，與給下一代的溫暖期許</p>
+
+      <div class="precept-card">
+        <div style="text-align:center;">
+          <span class="tag tag-research">敦煌堂家規節錄</span>
+        </div>
+        <div class="precept-quote">
+          士勤誦讀，農務耕耘，商賈守信，百工精藝；<br />
+          孝親敬長，睦族和鄰，居官矢公廉，在鄉崇禮讓。
+        </div>
+        <div class="precept-note">
+          <strong>給女兒陳星彤的白話導讀：</strong><br />
+          無論未來從事哪一種行業，都要保持終身學習的熱情、把專業做到最好，對人誠實守信、對長輩孝順體貼、對身邊的人保持善意與禮讓。這正是先祖從燉煌、鄱陽、柏埔一路傳承到台灣最珍貴的家風。
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 遷徙地圖 -->
+    <section id="tab-map" class="tab-panel">
+      <h2 class="section-title" style="margin-top:0;">千年遷徙路線圖</h2>
+      <p class="section-subtitle">從東漢陝西、甘肅燉煌出發，橫跨江南、閩南，最終渡海紮根台灣</p>
+
+      <div class="map-wrapper">
+        <div class="map-controls">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnPlayMap">▶ 播放遷徙動畫</button>
+            <button class="btn" id="btnResetMap">↺ 重置</button>
+          </div>
+          <div style="font-size:0.82rem; color:var(--ink-muted);">點擊地圖節點或下方站名查看詳情</div>
+        </div>
+
+        <div class="svg-map-container">
+          <svg id="migrationSvg" class="svg-map" viewBox="0 0 820 460" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F7F1E3" />
+                <stop offset="100%" stop-color="#EDE3CE" />
+              </linearGradient>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DCE8EE" />
+                <stop offset="100%" stop-color="#C9DCE6" />
+              </linearGradient>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#2C2621" flood-opacity="0.18" />
+              </filter>
+            </defs>
+
+            <!-- Ocean background -->
+            <rect width="820" height="460" fill="url(#seaGrad)" />
+
+            <!-- Stylized Mainland China Coastline -->
+            <path d="M 0,0 L 660,0 L 645,55 L 620,105 L 645,155 L 675,205 L 650,255 L 625,295 L 590,340 L 545,380 L 490,410 L 420,420 L 340,460 L 0,460 Z"
+                  fill="url(#landGrad)" stroke="#D5C6AA" stroke-width="2" />
+
+            <!-- Stylized Rivers (Yellow River & Yangtze hints) -->
+            <path d="M 80,145 Q 230,130 330,170 T 560,150" fill="none" stroke="#C8DCE6" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.8" />
+            <path d="M 160,260 Q 320,275 460,245 T 640,220" fill="none" stroke="#C8DCE6" stroke-width="3" opacity="0.85" />
+
+            <!-- Stylized Taiwan Island -->
+            <path d="M 718,282 C 734,274 750,295 752,324 C 754,358 742,395 726,418 C 718,425 712,410 706,388 C 698,358 698,314 718,282 Z"
+                  fill="#F7F1E3" stroke="#C5B293" stroke-width="2" filter="url(#softShadow)" />
+            <text x="726" y="438" text-anchor="middle" font-size="12" fill="#5C5248" font-family="serif">台灣</text>
+            <text x="646" y="366" text-anchor="middle" font-size="11" fill="#5D7D8C" font-family="serif" letter-spacing="3">台灣海峽</text>
+
+            <!-- Subtle Compass -->
+            <g transform="translate(762, 54)" opacity="0.65">
+              <circle r="22" fill="#FFFDF9" stroke="#C5B293" stroke-width="1" />
+              <text x="0" y="-8" text-anchor="middle" font-size="11" fill="#9E2A2B" font-family="serif" font-weight="bold">北</text>
+              <line x1="0" y1="-3" x2="0" y2="12" stroke="#8A7E72" stroke-width="1.2" />
+              <line x1="-10" y1="4" x2="10" y2="4" stroke="#8A7E72" stroke-width="1" />
+            </g>
+
+            <!-- Background Route Guide -->
+            <path id="routeBase"
+                  d="M 325,205 Q 210,165 110,125 Q 290,235 555,245 L 525,272 L 598,342 Q 655,350 704,334 L 732,295"
+                  fill="none" stroke="#B0852B" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.45" />
+
+            <!-- Animated Active Route -->
+            <path id="routeActive"
+                  d="M 325,205 Q 210,165 110,125 Q 290,235 555,245 L 525,272 L 598,342 Q 655,350 704,334 L 732,295"
+                  fill="none" stroke="#9E2A2B" stroke-width="3.2" stroke-linecap="round" />
+
+            <!-- Nodes container populated by JS -->
+            <g id="mapNodes"></g>
+          </svg>
+        </div>
+
+        <div class="map-step-pills" id="mapStepPills"></div>
+
+        <div class="map-info-card" id="mapInfoCard"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 直系世系 -->
+    <section id="tab-lineage" class="tab-panel">
+      <h2 class="section-title" style="margin-top:0;">直系世系表（唐代至今共 44 世）</h2>
+      <p class="section-subtitle">完整收錄紙本祖譜 1 世洪峎至現代 44 世陳星彤，並附正史《宋史》小傳與文獻校勘</p>
+
+      <div class="research-banner">
+        <h3>
+          上溯東漢改姓始祖「共普」考證說明
+          <span class="tag tag-research">文獻考證</span>
+        </h3>
+        <p>
+          據各地《敦煌堂洪氏宗譜》與文史考證，紙本 1 世祖「<strong>洪峎</strong>」在大宗譜多作「<strong>洪昺</strong>」（源公長子，約生於唐天寶九年／西元 750 年），為東漢改姓始祖<strong>共普的第 25 世孫</strong>。因自東漢靈帝至唐肅宗歷時約六百年，中間 24 代史料文獻明確記載「<strong>譜牒失據，難考其實</strong>」，故本譜誠實標註斷代，不憑空杜撰，由信史可考之唐代一世祖起列。
+        </p>
+      </div>
+
+      <div class="filter-toolbar">
+        <input type="text" id="lineageSearch" class="search-input" placeholder="搜尋祖先諱名、配偶、地名或事蹟（如：洪皓、芳苑、陳）..." />
+        <div class="filter-pills" id="lineageFilters">
+          <button class="filter-pill active" data-filter="all">全部 44 世</button>
+          <button class="filter-pill" data-filter="main">大宗 1–18 世</button>
+          <button class="filter-pill" data-filter="branch">十九分支 1–27 世</button>
+          <button class="filter-pill" data-filter="bio">含小傳／考證</button>
+        </div>
+      </div>
+
+      <div class="lineage-list" id="lineageList"></div>
+    </section>
+
+    <!-- TAB 4: 完整家族樹 -->
+    <section id="tab-tree" class="tab-panel">
+      <h2 class="section-title" style="margin-top:0;">完整互動式家族樹（唐代 1 世 ～ 現代 44 世）</h2>
+      <p class="section-subtitle">完整收錄紙本祖譜 44 代直系主脈與渡台後各房旁系親族；點「＋／－」展開收合，點姓名卡片可編輯或新增子女</p>
+
+      <div class="tree-toolbar">
+        <div class="tree-actions">
+          <button class="btn btn-primary" id="btnExpandDirect">★ 只展開直系</button>
+          <button class="btn" id="btnExpandAll">＋ 全部展開</button>
+          <button class="btn" id="btnCollapseAll">－ 全部收合</button>
+        </div>
+        <div class="tree-actions">
+          <button class="btn btn-teal" id="btnExportJson">↓ 匯出 JSON</button>
+          <button class="btn" id="btnImportJson">↑ 匯入 JSON</button>
+          <button class="btn" id="btnResetTree">↺ 恢復預設</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="tree-container">
+        <div id="familyTreeRoot"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 昭穆字輩 -->
+    <section id="tab-poem" class="tab-panel">
+      <h2 class="section-title" style="margin-top:0;">十九分支昭穆字輩表（19 世 ～ 42 世）</h2>
+      <p class="section-subtitle">點擊任意字輩方格，查看對應世代、先祖實例與現代成員對照</p>
+
+      <div class="poem-grid" id="poemGrid"></div>
+      <div class="poem-detail" id="poemDetail"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div><strong>《洪氏祖譜・柏埔堂》數位家族誌・陳政宇家族典藏版</strong></div>
+    <div style="margin-top:4px;">燉煌發脈・鄱陽傳芳・柏埔開基・彰化芳苑落地生根｜獻給陳星彤</div>
+  </footer>
+
+  <!-- Edit / Add Child Modal -->
+  <div class="modal-backdrop" id="nodeModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">編輯成員資料</div>
+      <div class="form-group">
+        <label for="editName">姓名</label>
+        <input type="text" id="editName" />
+      </div>
+      <div class="form-group">
+        <label for="editSpouse">配偶（選填）</label>
+        <input type="text" id="editSpouse" placeholder="例如：周毓娟" />
+      </div>
+      <div class="form-group">
+        <label for="editNote">備註（選填）</label>
+        <input type="text" id="editNote" placeholder="例如：從母姓陳、長女..." />
+      </div>
+
+      <hr class="modal-divider" />
+
+      <div style="font-size:0.86rem; font-weight:700; color:var(--teal); margin-bottom:8px;">＋ 新增此成員之子女</div>
+      <div class="form-group">
+        <label for="childName">子女姓名（若不新增請留空）</label>
+        <input type="text" id="childName" placeholder="輸入新成員姓名" />
+      </div>
+      <div class="form-group">
+        <label for="childSpouse">子女配偶（選填）</label>
+        <input type="text" id="childSpouse" placeholder="選填" />
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" id="btnCloseModal">取消</button>
+        <button class="btn btn-primary" id="btnSaveModal">儲存變更</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // 1. DATA: HISTORICAL STORIES
+    // ==============================
+    const STORIES = [
+      {
+        title: "一、上古共工與東漢改姓「洪」・燉煌堂由來",
+        era: "上古 ～ 東漢（西元 168–215 年）",
+        tags: [{ label: "文獻考證", cls: "tag-research" }],
+        paragraphs: [
+          "洪氏傳統尊上古炎帝後裔、掌管水利的官員「共工」為遠祖，後裔以官為氏稱共工氏，簡稱「共氏」。",
+          "東漢靈帝時期（西元 168–176 年），任職長樂從史官的共普因捲入「黨錮之禍」，為避禍率族西遷漢中益川（今陝西洋縣）。他感念先祖水德，在「共」字旁加上三點水，正式易「共」為「洪」。",
+          "漢獻帝建安二十年（西元 215 年），曹操攻打漢中，洪氏族人為避戰亂北遷河西燉煌，在此安居繁衍五、六百年成為望族，這便是洪氏總郡望「燉煌堂」的由來。"
+        ]
+      },
+      {
+        title: "二、唐末南遷與南宋「鄱陽三洪」・宋之蘇武洪皓",
+        era: "唐代 ～ 南宋（西元 762–1202 年）",
+        tags: [{ label: "紙本祖譜", cls: "tag-paper" }, { label: "文獻考證", cls: "tag-research" }],
+        paragraphs: [
+          "唐肅宗寶應元年（西元 762 年），吐蕃入寇河西，共普第 25 世孫洪峎（各地大宗譜多記為洪昺）南遷安徽省歙縣，成為本紙本祖譜的一世祖。五世祖洪古雅因避黃巢之亂遷至江西樂平，十三世祖洪士良再遷鄱陽（饒城），開啟顯赫一時的「鄱陽洪氏」。",
+          "十六世祖洪皓（字光弼／譜作公弼，諡忠宣）於南宋建炎三年出使金國，被扣留十五年仍堅守氣節不屈，歸國後被宋高宗讚譽為「忠貫日月，志不忘君，雖蘇武不能過」，史稱「宋之蘇武」。",
+          "十七世祖洪邁為洪皓第三子，與兄長洪适（南宋宰相）、洪遵（樞密使）並稱「鄱陽三洪」。洪邁官至端明殿學士，著有《容齋隨筆》、《夷堅志》等傳世名著。"
+        ]
+      },
+      {
+        title: "三、呂祖託夢「松柏開花」・同安柏埔堂開基",
+        era: "南宋隆興元年（西元 1163 年）",
+        tags: [{ label: "紙本祖譜", cls: "tag-paper" }, { label: "文獻考證", cls: "tag-research" }],
+        paragraphs: [
+          "十八世祖洪公植（排行十九郎，字宣明，為洪邁次子）自江西入閩，遷居福建省泉州府同安縣馬巷廳翔風里十三都柏埔庄（今廈門市翔安區新店鎮洪厝村），成為「柏埔開基祖」，並以此另立為「十九分支」第一世，分堂號「柏埔堂」。",
+          "地方相傳，洪公植曾夢見呂祖指示「松柏開花是你家」。某年元宵夜他行經柏埔庄，見村童將點亮的紅花燈掛滿松柏枝頭，遠望宛如松柏開花，遂認定此處為福地而舉家定居，成為同安洪氏九大支派中最興盛的一脈。"
+        ]
+      },
+      {
+        title: "四、渡海來台・彰化芳苑頂廍村落地生根",
+        era: "清代（分支 17 世）",
+        tags: [{ label: "紙本祖譜", cls: "tag-paper" }],
+        paragraphs: [
+          "自二世祖希煬公以下，柏埔支派後裔陸續渡海來台，遍布板橋、新竹、二林、芳苑、水林等地。其中分支十七世祖洪京（配郭衛娘）渡過台灣海峽，定居於彰化縣芳苑鄉頂廍村，為本支直系渡台祖。",
+          "此後歷經聘、豹生、思向、朝基、志標、允古等世代在彰化辛勤開墾，家族枝繁葉茂，完整延續至現代。"
+        ]
+      },
+      {
+        title: "五、從母姓陳的傳承與現代新枝",
+        era: "現代（分支 24 世 ～ 27 世）",
+        tags: [{ label: "紙本祖譜", cls: "tag-paper" }, { label: "數位補錄", cls: "tag-digital" }],
+        paragraphs: [
+          "傳至分支二十四世祖洪仙賞（配陳鉗）時，長子陳進良依家族約定「從母姓陳」，因此這一支後代改姓陳，但仍完整承襲洪氏柏埔堂世系並詳載於祖譜之中。",
+          "二十六世陳政宇（配周毓娟）與女兒二十七世陳星彤（總世第 44 世、東漢共普第 68 世）定居台北，透過數位家族誌延續紙本祖譜 27 世以後的空白頁，讓千年家史代代相傳。"
+        ]
+      }
+    ];
+
+    // ==============================
+    // 2. DATA: MIGRATION STOPS
+    // ==============================
+    const MAP_STOPS = [
+      {
+        id: 1,
+        name: "陝西洋縣",
+        short: "陝西洋縣",
+        x: 325, y: 205,
+        era: "東漢靈帝（西元 168–176 年）",
+        ancestor: "改姓始祖 共普（共普 1 世）",
+        source: "文獻考證",
+        tagCls: "tag-research",
+        desc: "任長樂從史官的共普因避「黨錮之禍」西遷漢中益川（今陝西洋縣），感念先祖共工水德，加三點水改姓「洪」。"
+      },
+      {
+        id: 2,
+        name: "甘肅燉煌",
+        short: "甘肅燉煌",
+        x: 110, y: 125,
+        era: "東漢建安二十年（西元 215 年）",
+        ancestor: "共普後裔（立「燉煌堂」）",
+        source: "文獻考證",
+        tagCls: "tag-research",
+        desc: "避曹操攻漢中之亂，族人北遷河西燉煌，在此繁衍五、六百年成為當地望族，奠定洪氏總郡望「燉煌堂」。"
+      },
+      {
+        id: 3,
+        name: "安徽歙縣",
+        short: "安徽歙縣",
+        x: 555, y: 245,
+        era: "唐肅宗寶應元年（約西元 762 年）",
+        ancestor: "大宗 1 世 洪峎（大宗譜作洪昺）",
+        source: "紙本祖譜・文獻考證",
+        tagCls: "tag-paper",
+        desc: "避吐蕃入寇河西，共普第 25 世孫洪峎南遷安徽歙縣，成為本家藏《洪氏祖譜》記載之第一世祖。"
+      },
+      {
+        id: 4,
+        name: "江西鄱陽",
+        short: "江西鄱陽",
+        x: 525, y: 272,
+        era: "唐末 ～ 南宋",
+        ancestor: "5 世古雅、13 世士良、16 世洪皓、17 世洪邁",
+        source: "紙本祖譜・《宋史》",
+        tagCls: "tag-paper",
+        desc: "避黃巢之亂遷樂平，後定居鄱陽（饒城）。南宋時洪皓父子「鄱陽三洪」名震天下，為家族文脈鼎盛期。"
+      },
+      {
+        id: 5,
+        name: "福建同安柏埔",
+        short: "同安柏埔",
+        x: 598, y: 342,
+        era: "南宋隆興元年（西元 1163 年）",
+        ancestor: "18 世／分支 1 世 洪公植（十九郎）",
+        source: "紙本祖譜・文獻考證",
+        tagCls: "tag-paper",
+        desc: "洪邁次子洪公植遷居福建同安翔風里十三都柏埔庄（今廈門翔安洪厝村），成為柏埔開基祖，立堂號「柏埔堂」。"
+      },
+      {
+        id: 6,
+        name: "彰化芳苑頂廍村",
+        short: "彰化芳苑",
+        x: 704, y: 334,
+        era: "清代",
+        ancestor: "分支 17 世 洪京（配 郭衛娘）",
+        source: "紙本祖譜",
+        tagCls: "tag-paper",
+        desc: "渡海來台開墾，定居於彰化縣芳苑鄉頂廍村，成為本支直系渡台祖，後代開枝散葉至今。"
+      },
+      {
+        id: 7,
+        name: "現代台北",
+        short: "現代台北",
+        x: 732, y: 295,
+        era: "現代（21 世紀）",
+        ancestor: "26 世 陳政宇・周毓娟 → 27 世 陳星彤",
+        source: "數位補錄",
+        tagCls: "tag-digital",
+        desc: "自 25 世陳進良從母姓陳後延續至今，於台北開創現代家庭新篇章，並以數位家族誌保存千年根源。"
+      }
+    ];
+
+    // ==============================
+    // 3. DATA: 44-GENERATION LINEAGE
+    // ==============================
+    const LINEAGE_DATA = [
+      {
+        total: 1, type: "main", genLabel: "大宗 1 世", name: "洪峎", spouse: "－",
+        note: "生於唐代宗約西元 760 年前，住安徽省歙縣",
+        bioTitle: "文獻校勘：洪峎與洪昺",
+        bioText: "各地《敦煌堂洪氏宗譜》多作「洪昺」（源公長子，約生於唐天寶九年／西元 750 年），因「峎」與「昺」古譜手抄字形相近。唐寶應元年（762 年）因避吐蕃之亂自燉煌南遷安徽歙縣，為東漢改姓始祖共普第 25 世孫。"
+      },
+      { total: 2, type: "main", genLabel: "大宗 2 世", name: "洪師敏", spouse: "方氏", note: "住歙縣，葬婺源之游汀鄉" },
+      { total: 3, type: "main", genLabel: "大宗 3 世", name: "洪延壽", spouse: "汪氏、錢氏、周氏", note: "遷居婺源（今浙江輪溪）" },
+      { total: 4, type: "main", genLabel: "大宗 4 世", name: "洪漢宗", spouse: "張氏", note: "住婺源，葬漏溪" },
+      {
+        total: 5, type: "main", genLabel: "大宗 5 世", name: "洪古雅", spouse: "項氏",
+        note: "因黃巢之亂遷江西樂平鳳化、婺源洪橋金竹園",
+        bioTitle: "歷史背景：唐末黃巢之亂南遷",
+        bioText: "唐僖宗乾符至中和年間（874–884 年）黃巢起義席捲中原與江南，洪古雅公率族避亂遷入江西樂平一帶，奠定日後家族在贛東北（鄱陽湖區）發展的基礎。"
+      },
+      { total: 6, type: "main", genLabel: "大宗 6 世", name: "洪玉（世寶）", spouse: "潘氏", note: "承先啟後，定居樂平" },
+      { total: 7, type: "main", genLabel: "大宗 7 世", name: "洪蔚", spouse: "－", note: "居樂平" },
+      { total: 8, type: "main", genLabel: "大宗 8 世", name: "洪獻義", spouse: "萬氏", note: "居樂平" },
+      { total: 9, type: "main", genLabel: "大宗 9 世", name: "洪師同", spouse: "許氏", note: "居樂平" },
+      { total: 10, type: "main", genLabel: "大宗 10 世", name: "洪知進", spouse: "鄭氏", note: "居樂平" },
+      { total: 11, type: "main", genLabel: "大宗 11 世", name: "洪杰", spouse: "董氏", note: "葬吳家塢" },
+      { total: 12, type: "main", genLabel: "大宗 12 世", name: "洪幹", spouse: "董氏", note: "與妻合葬下石塢" },
+      { total: 13, type: "main", genLabel: "大宗 13 世", name: "洪士良", spouse: "章氏", note: "自樂平遷居饒城（鄱陽）" },
+      {
+        total: 14, type: "main", genLabel: "大宗 14 世", name: "洪宗翰（炳）", spouse: "何氏",
+        note: "家藏祖譜扉頁「始祖宗翰公遺像」即為此公",
+        bioTitle: "祖譜扉頁遺像考註",
+        bioText: "本家藏紙本《洪氏祖譜》開卷即恭繪「始祖宗翰公遺像」。宗翰公諱炳，定居饒州鄱陽，為南宋名臣洪皓之祖父，因後世子孫科第蟬聯，族人特尊繪遺像於譜首。"
+      },
+      { total: 15, type: "main", genLabel: "大宗 15 世", name: "洪彥暹", spouse: "黃氏", note: "字吉人，諡天相" },
+      {
+        total: 16, type: "main", genLabel: "大宗 16 世", name: "洪皓", spouse: "沈氏",
+        note: "字公弼，諡忠宣；南宋名臣，史稱「宋之蘇武」",
+        highlight: true,
+        bioTitle: "《宋史》列傳小傳：忠宣公洪皓（1088–1155）",
+        bioText: "字光弼（譜作公弼），北宋政和五年（1115 年）進士。南宋建炎三年（1129 年）以大金通問使身分出使金國，遭金人扣留長達十五年，期間流放冷山，屢拒偽職、堅守氣節，並秘密遣使傳回徽宗與韋太后消息。紹興十三年歸國後，宋高宗譽其忠節勝過蘇武。著有《松漠紀聞》、《鄱陽集》等。"
+      },
+      {
+        total: 17, type: "main", genLabel: "大宗 17 世", name: "洪邁", spouse: "－",
+        note: "南宋大文豪，「鄱陽三洪」之一，《容齋隨筆》作者",
+        highlight: true,
+        bioTitle: "《宋史》列傳小傳：容齋先生洪邁（1123–1202）",
+        bioText: "字景盧，號容齋，洪皓第三子。紹興十五年（1145 年）中博學宏詞科，官至端明殿學士、翰林學士。與兩位兄長洪适（尚書右僕射同平章事，即宰相）、洪遵（同知樞密院事）並稱「鄱陽三洪」。其耗時四十年撰寫的《容齋隨筆》與志怪名著《夷堅志》，至今仍是中國古典文學與史學瑰寶。"
+      },
+      {
+        total: 18, type: "both", genLabel: "大宗 18 / 分支 1 世", name: "洪公植（十九郎）", spouse: "－",
+        note: "字宣明；遷福建同安柏埔庄開基祖，立「柏埔堂」",
+        highlight: true,
+        bioTitle: "柏埔開基典故：松柏開花是你家",
+        bioText: "洪邁次子，排行十九郎。南宋孝宗隆興元年（1163 年）由江西鄱陽入閩，定居福建省泉州府同安縣馬巷廳翔風里十三都柏埔庄（今廈門翔安新店洪厝村）。相傳曾夢呂祖示現「松柏開花是你家」，元宵夜見村童掛花燈於松柏樹上遂定居於此，開創同安洪氏最興盛的「柏埔堂」一脈。"
+      },
+      { total: 19, type: "branch", genLabel: "分支 2 世", name: "洪希煬", spouse: "張氏", note: "後裔支分台灣板橋、新竹、二林、芳苑、水林等地" },
+      { total: 20, type: "branch", genLabel: "分支 3 世", name: "洪夢龍", spouse: "劉氏", note: "居柏埔" },
+      { total: 21, type: "branch", genLabel: "分支 4 世", name: "洪直惠", spouse: "王氏", note: "字孚仲" },
+      { total: 22, type: "branch", genLabel: "分支 5 世", name: "洪日昇", spouse: "陳氏", note: "字汝德，東房祖" },
+      { total: 23, type: "branch", genLabel: "分支 6 世", name: "洪均才", spouse: "林氏", note: "字美卿" },
+      { total: 24, type: "branch", genLabel: "分支 7 世", name: "洪崇仁", spouse: "－", note: "號東野" },
+      { total: 25, type: "branch", genLabel: "分支 8 世", name: "洪延璋", spouse: "－", note: "居柏埔" },
+      { total: 26, type: "branch", genLabel: "分支 9 世", name: "洪源浩", spouse: "－", note: "居柏埔" },
+      { total: 27, type: "branch", genLabel: "分支 10 世", name: "洪建璞", spouse: "－", note: "居柏埔" },
+      { total: 28, type: "branch", genLabel: "分支 11 世", name: "洪天佑", spouse: "－", note: "字體善" },
+      { total: 29, type: "branch", genLabel: "分支 12 世", name: "洪希彥", spouse: "－", note: "字汝頻" },
+      { total: 30, type: "branch", genLabel: "分支 13 世", name: "洪鶴鳴", spouse: "－", note: "字德關" },
+      { total: 31, type: "branch", genLabel: "分支 14 世", name: "洪鼓", spouse: "－", note: "字爾及" },
+      { total: 32, type: "branch", genLabel: "分支 15 世", name: "洪默", spouse: "－", note: "字舜美" },
+      { total: 33, type: "branch", genLabel: "分支 16 世", name: "洪琬", spouse: "－", note: "字鐘侯" },
+      {
+        total: 34, type: "branch", genLabel: "分支 17 世", name: "洪京", spouse: "郭衛娘",
+        note: "渡台祖，來台定居彰化縣芳苑鄉頂廍村",
+        highlight: true,
+        bioTitle: "渡台祖與近代戶籍查證提示",
+        bioText: "洪京公與夫人郭衛娘渡海來台，落腳彰化芳苑鄉頂廍村，為本支台灣開基祖。因清代至日治初期一般庶民先祖在網路上少有公開生卒年紀錄，日後若欲補齊 17 世至 23 世確切生卒日期與住址，可持親屬關係證明向戶政事務所申請「日治時期戶口調查簿」查證銜接。"
+      },
+      { total: 35, type: "branch", genLabel: "分支 18 世", name: "洪聘", spouse: "蔡氏、黃氏", note: "居彰化芳苑" },
+      { total: 36, type: "branch", genLabel: "分支 19 世", name: "洪豹生", spouse: "王貞惠", note: "居彰化芳苑" },
+      { total: 37, type: "branch", genLabel: "分支 20 世", name: "洪思向", spouse: "張免娘", note: "符合昭穆「思」字輩" },
+      { total: 38, type: "branch", genLabel: "分支 21 世", name: "洪朝基", spouse: "－", note: "居彰化芳苑" },
+      { total: 39, type: "branch", genLabel: "分支 22 世", name: "洪志標", spouse: "－", note: "符合昭穆「志」字輩" },
+      { total: 40, type: "branch", genLabel: "分支 23 世", name: "洪允古", spouse: "林阿是", note: "符合昭穆「允」字輩；下開仙正、仙賞、仙送三房" },
+      { total: 41, type: "branch", genLabel: "分支 24 世", name: "洪仙賞", spouse: "陳鉗", note: "居二房，育有二子二女" },
+      {
+        total: 42, type: "branch", genLabel: "分支 25 世", name: "陳進良", spouse: "鄭玉珍",
+        note: "譜載「從母姓陳」，為本支改姓陳之起點",
+        highlight: true,
+        bioTitle: "從母姓陳紀錄說明",
+        bioText: "紙本祖譜《系 32》明確註記「進良（從母姓陳）」，故自 25 世陳進良起後裔姓陳，但仍完整承續同安柏埔堂洪氏直系血脈與世次。"
+      },
+      {
+        total: 43, type: "branch", genLabel: "分支 26 世", name: "陳政宇", spouse: "周毓娟",
+        note: "東漢共普第 67 世（數位補錄配偶）",
+        highlight: true,
+        modern: true,
+        bioTitle: "原譜校勘與數位補錄",
+        bioText: "紙本祖譜《十九分支世系表》前頁記作「政宇」，後頁詳表誤植為「陳振宇」。本數位家族誌已校勘正名為「陳政宇」，並補錄配偶「周毓娟」。"
+      },
+      {
+        total: 44, type: "branch", genLabel: "分支 27 世", name: "陳星彤", spouse: "－",
+        note: "東漢共普第 68 世；昭穆對應「番」字輩（數位補錄）",
+        highlight: true,
+        modern: true,
+        bioTitle: "數位家族誌新世代補錄",
+        bioText: "紙本祖譜編印時尚未記載，由父親陳政宇於 2026 年數位化整理時正式補錄入譜，延續紙本 27 世之後的家族傳承。"
+      }
+    ];
+
+    // ==============================
+    // 4. DATA: INTERACTIVE FAMILY TREE
+    // ==============================
+    const TREE_STORAGE_KEY = "hong_genealogy_tree_v4_full";
+
+    const DEFAULT_TREE = {
+      id: "g1-min", genLabel: "大宗 1 世", gen: 1, name: "洪峎（洪昺）", spouse: "", note: "唐代遷安徽歙縣・共普25世", direct: true,
+      children: [
+        {
+          id: "g2-shimin", genLabel: "大宗 2 世", gen: 2, name: "洪師敏", spouse: "方氏", note: "", direct: true,
+          children: [
+            { id: "g3-yanfu", genLabel: "大宗 3 世", gen: 3, name: "洪延福", spouse: "", note: "旁支", children: [] },
+            {
+              id: "g3-yanshou", genLabel: "大宗 3 世", gen: 3, name: "洪延壽", spouse: "汪氏、錢氏、周氏", note: "遷婺源", direct: true,
+              children: [
+                {
+                  id: "g4-hanzong", genLabel: "大宗 4 世", gen: 4, name: "洪漢宗", spouse: "張氏", note: "", direct: true,
+                  children: [
+                    { id: "g5-gudan", genLabel: "大宗 5 世", gen: 5, name: "洪古淡", spouse: "", note: "遷徙失詳", children: [] },
+                    {
+                      id: "g5-guya", genLabel: "大宗 5 世", gen: 5, name: "洪古雅", spouse: "項氏", note: "避黃巢之亂遷江西樂平", direct: true,
+                      children: [
+                        {
+                          id: "g6-yu", genLabel: "大宗 6 世", gen: 6, name: "洪玉（世寶）", spouse: "潘氏", note: "", direct: true,
+                          children: [
+                            { id: "g7-mao", genLabel: "大宗 7 世", gen: 7, name: "洪茂", spouse: "", note: "旁支", children: [] },
+                            {
+                              id: "g7-wei", genLabel: "大宗 7 世", gen: 7, name: "洪蔚", spouse: "", note: "", direct: true,
+                              children: [
+                                {
+                                  id: "g8-xianyi", genLabel: "大宗 8 世", gen: 8, name: "洪獻義", spouse: "萬氏", note: "", direct: true,
+                                  children: [
+                                    {
+                                      id: "g9-shitong", genLabel: "大宗 9 世", gen: 9, name: "洪師同", spouse: "許氏", note: "", direct: true,
+                                      children: [
+                                        {
+                                          id: "g10-zhijin", genLabel: "大宗 10 世", gen: 10, name: "洪知進", spouse: "鄭氏", note: "", direct: true,
+                                          children: [
+                                            {
+                                              id: "g11-jie", genLabel: "大宗 11 世", gen: 11, name: "洪杰", spouse: "董氏", note: "", direct: true,
+                                              children: [
+                                                { id: "g12-ao", genLabel: "大宗 12 世", gen: 12, name: "洪翱", spouse: "", note: "旁支", children: [] },
+                                                {
+                                                  id: "g12-gan", genLabel: "大宗 12 世", gen: 12, name: "洪幹", spouse: "董氏", note: "", direct: true,
+                                                  children: [
+                                                    {
+                                                      id: "g13-shiliang", genLabel: "大宗 13 世", gen: 13, name: "洪士良", spouse: "章氏", note: "遷鄱陽饒城", direct: true,
+                                                      children: [
+                                                        {
+                                                          id: "g14-zonghan", genLabel: "大宗 14 世", gen: 14, name: "洪宗翰（炳）", spouse: "何氏", note: "祖譜扉頁遺像", direct: true,
+                                                          children: [
+                                                            { id: "g15-yansheng", genLabel: "大宗 15 世", gen: 15, name: "洪彥昇", spouse: "", note: "旁支", children: [] },
+                                                            {
+                                                              id: "g15-yanxian", genLabel: "大宗 15 世", gen: 15, name: "洪彥暹", spouse: "黃氏", note: "字吉人、諡天相", direct: true,
+                                                              children: [
+                                                                {
+                                                                  id: "g16-hao", genLabel: "大宗 16 世", gen: 16, name: "洪皓", spouse: "沈氏", note: "諡忠宣・宋之蘇武", direct: true,
+                                                                  children: [
+                                                                    { id: "g17-kuo", genLabel: "大宗 17 世", gen: 17, name: "洪适", spouse: "", note: "南宋宰相・三洪長兄", children: [] },
+                                                                    { id: "g17-zun", genLabel: "大宗 17 世", gen: 17, name: "洪遵", spouse: "", note: "樞密使・三洪次兄", children: [] },
+                                                                    {
+                                                                      id: "g17-mai", genLabel: "大宗 17 世", gen: 17, name: "洪邁", spouse: "", note: "容齋先生・三洪季弟", direct: true,
+                                                                      children: [
+                                                                        { id: "g18-gongzi", genLabel: "大宗 18 世", gen: 18, name: "洪公梓（十八郎）", spouse: "", note: "字宣昭", children: [] },
+                                                                        {
+                                                                          id: "b1-gongzhi", genLabel: "分支 1 世", gen: 1, name: "洪公植（十九郎）", spouse: "", note: "大宗18世・同安柏埔開基祖", direct: true,
+                                                                          children: [
+                                                                            { id: "b2-xiyan", genLabel: "分支 2 世", gen: 2, name: "洪希焰", spouse: "", note: "移居崗頭後裔分派", children: [] },
+                                                                            {
+                                                                              id: "b2-xiyang", genLabel: "分支 2 世", gen: 2, name: "洪希煬", spouse: "張氏", note: "後裔支分台灣各地", direct: true,
+                                                                              children: [
+                                                                                { id: "b3-dunren", genLabel: "分支 3 世", gen: 3, name: "洪敦仁", spouse: "", note: "旁支", children: [] },
+                                                                                { id: "b3-letian", genLabel: "分支 3 世", gen: 3, name: "洪樂天", spouse: "", note: "旁支", children: [] },
+                                                                                {
+                                                                                  id: "b3-menglong", genLabel: "分支 3 世", gen: 3, name: "洪夢龍", spouse: "劉氏", note: "", direct: true,
+                                                                                  children: [
+                                                                                    { id: "b4-yingju", genLabel: "分支 4 世", gen: 4, name: "洪應舉", spouse: "", note: "旁支", children: [] },
+                                                                                    {
+                                                                                      id: "b4-zhihui", genLabel: "分支 4 世", gen: 4, name: "洪直惠", spouse: "王氏", note: "字孚仲", direct: true,
+                                                                                      children: [
+                                                                                        { id: "b5-ripu", genLabel: "分支 5 世", gen: 5, name: "洪日普", spouse: "吳氏", note: "西房祖", children: [] },
+                                                                                        {
+                                                                                          id: "b5-risheng", genLabel: "分支 5 世", gen: 5, name: "洪日昇", spouse: "陳氏", note: "字汝德・東房祖", direct: true,
+                                                                                          children: [
+                                                                                            { id: "b6-junzhu", genLabel: "分支 6 世", gen: 6, name: "洪均助", spouse: "謝氏", note: "旁支", children: [] },
+                                                                                            {
+                                                                                              id: "b6-juncai", genLabel: "分支 6 世", gen: 6, name: "洪均才", spouse: "林氏", note: "字美卿", direct: true,
+                                                                                              children: [
+                                                                                                {
+                                                                                                  id: "b7-chongren", genLabel: "分支 7 世", gen: 7, name: "洪崇仁", spouse: "", note: "號東野", direct: true,
+                                                                                                  children: [
+                                                                                                    { id: "b8-yanrui", genLabel: "分支 8 世", gen: 8, name: "洪延瑞", spouse: "鐘氏、蔡氏", note: "旁支", children: [] },
+                                                                                                    {
+                                                                                                      id: "b8-yanzhang", genLabel: "分支 8 世", gen: 8, name: "洪延璋", spouse: "", note: "", direct: true,
+                                                                                                      children: [
+                                                                                                        { id: "b9-yuanqi", genLabel: "分支 9 世", gen: 9, name: "洪源淇", spouse: "", note: "旁支", children: [] },
+                                                                                                        {
+                                                                                                          id: "b9-yuanhao", genLabel: "分支 9 世", gen: 9, name: "洪源浩", spouse: "", note: "", direct: true,
+                                                                                                          children: [
+                                                                                                            { id: "b10-jianzhu", genLabel: "分支 10 世", gen: 10, name: "洪建助", spouse: "", note: "旁支", children: [] },
+                                                                                                            { id: "b10-jianchang", genLabel: "分支 10 世", gen: 10, name: "洪建昌", spouse: "", note: "旁支", children: [] },
+                                                                                                            { id: "b10-jianzhong", genLabel: "分支 10 世", gen: 10, name: "洪建中", spouse: "", note: "旁支", children: [] },
+                                                                                                            {
+                                                                                                              id: "b10-jianpu", genLabel: "分支 10 世", gen: 10, name: "洪建璞", spouse: "", note: "", direct: true,
+                                                                                                              children: [
+                                                                                                                { id: "b11-tianli", genLabel: "分支 11 世", gen: 11, name: "洪天禮", spouse: "", note: "體儀", children: [] },
+                                                                                                                { id: "b11-tianshi", genLabel: "分支 11 世", gen: 11, name: "洪天示", spouse: "", note: "體民", children: [] },
+                                                                                                                { id: "b11-tianfu", genLabel: "分支 11 世", gen: 11, name: "洪天福", spouse: "", note: "體受", children: [] },
+                                                                                                                {
+                                                                                                                  id: "b11-tianyou", genLabel: "分支 11 世", gen: 11, name: "洪天佑", spouse: "", note: "體善", direct: true,
+                                                                                                                  children: [
+                                                                                                                    { id: "b12-ximeng", genLabel: "分支 12 世", gen: 12, name: "洪希孟", spouse: "", note: "汝浩", children: [] },
+                                                                                                                    {
+                                                                                                                      id: "b12-xiyan", genLabel: "分支 12 世", gen: 12, name: "洪希彥", spouse: "", note: "汝頻", direct: true,
+                                                                                                                      children: [
+                                                                                                                        { id: "b13-jiaoming", genLabel: "分支 13 世", gen: 13, name: "洪蛟鳴", spouse: "", note: "德騰、崑江", children: [] },
+                                                                                                                        { id: "b13-fengming", genLabel: "分支 13 世", gen: 13, name: "洪鳳鳴", spouse: "", note: "旁支", children: [] },
+                                                                                                                        {
+                                                                                                                          id: "b13-heming", genLabel: "分支 13 世", gen: 13, name: "洪鶴鳴", spouse: "", note: "德關", direct: true,
+                                                                                                                          children: [
+                                                                                                                            {
+                                                                                                                              id: "b14-gu", genLabel: "分支 14 世", gen: 14, name: "洪鼓", spouse: "", note: "爾及", direct: true,
+                                                                                                                              children: [
+                                                                                                                                { id: "b15-jin", genLabel: "分支 15 世", gen: 15, name: "洪錦", spouse: "", note: "旁支", children: [] },
+                                                                                                                                { id: "b15-dianyao", genLabel: "分支 15 世", gen: 15, name: "洪點要", spouse: "", note: "旁支", children: [] },
+                                                                                                                                {
+                                                                                                                                  id: "b15-mo", genLabel: "分支 15 世", gen: 15, name: "洪默", spouse: "", note: "舜美", direct: true,
+                                                                                                                                  children: [
+                                                                                                                                    { id: "b16-xi", genLabel: "分支 16 世", gen: 16, name: "洪喜", spouse: "", note: "吉侯", children: [] },
+                                                                                                                                    { id: "b16-liu", genLabel: "分支 16 世", gen: 16, name: "洪琉", spouse: "", note: "禎侯", children: [] },
+                                                                                                                                    { id: "b16-yanguan", genLabel: "分支 16 世", gen: 16, name: "洪延琯", spouse: "", note: "誠侯", children: [] },
+                                                                                                                                    {
+                                                                                                                                      id: "b16-wan", genLabel: "分支 16 世", gen: 16, name: "洪琬", spouse: "", note: "鐘侯", direct: true,
+                                                                                                                                      children: [
+                                                                                                                                        { id: "b17-cai", genLabel: "分支 17 世", gen: 17, name: "洪猜", spouse: "", note: "旁支", children: [] },
+                                                                                                                                        { id: "b17-cui", genLabel: "分支 17 世", gen: 17, name: "洪萃", spouse: "", note: "旁支", children: [] },
+                                                                                                                                        { id: "b17-die", genLabel: "分支 17 世", gen: 17, name: "洪叠", spouse: "", note: "旁支", children: [] },
+                                                                                                                                        { id: "b17-jian", genLabel: "分支 17 世", gen: 17, name: "洪儉", spouse: "", note: "旁支", children: [] },
+                                                                                                                                        {
+                                                                                                                                          id: "b17-jing", genLabel: "分支 17 世", gen: 17, name: "洪京", spouse: "郭衛娘", note: "渡台祖・彰化芳苑頂廍村", direct: true,
+                                                                                                                                          children: [
+                                                                                                                                            { id: "b18-zai", genLabel: "分支 18 世", gen: 18, name: "洪在", spouse: "", note: "芳苑旁支", children: [] },
+                                                                                                                                            { id: "b18-dou", genLabel: "分支 18 世", gen: 18, name: "洪豆", spouse: "", note: "芳苑旁支", children: [] },
+                                                                                                                                            {
+                                                                                                                                              id: "b18-pin", genLabel: "分支 18 世", gen: 18, name: "洪聘", spouse: "蔡氏、黃氏", note: "", direct: true,
+                                                                                                                                              children: [
+                                                                                                                                                { id: "b19-jinsheng", genLabel: "分支 19 世", gen: 19, name: "洪進生", spouse: "", note: "芳苑旁支", children: [] },
+                                                                                                                                                {
+                                                                                                                                                  id: "b19-baosheng", genLabel: "分支 19 世", gen: 19, name: "洪豹生", spouse: "王貞惠", note: "", direct: true,
+                                                                                                                                                  children: [
+                                                                                                                                                    {
+                                                                                                                                                      id: "b20-sikui", genLabel: "分支 20 世", gen: 20, name: "洪思魁", spouse: "", note: "思字輩旁支",
+                                                                                                                                                      children: [
+                                                                                                                                                        {
+                                                                                                                                                          id: "b21-ercai", genLabel: "分支 21 世", gen: 21, name: "洪爾彩", spouse: "", note: "",
+                                                                                                                                                          children: [{ id: "b22-wulong", genLabel: "分支 22 世", gen: 22, name: "洪烏龍", spouse: "", note: "", children: [] }]
+                                                                                                                                                        },
+                                                                                                                                                        {
+                                                                                                                                                          id: "b21-erqi", genLabel: "分支 21 世", gen: 21, name: "洪爾祈", spouse: "", note: "",
+                                                                                                                                                          children: [
+                                                                                                                                                            {
+                                                                                                                                                              id: "b22-zhiyou", genLabel: "分支 22 世", gen: 22, name: "洪志友", spouse: "", note: "",
+                                                                                                                                                              children: [
+                                                                                                                                                                { id: "b23-dai", genLabel: "分支 23 世", gen: 23, name: "洪呆", spouse: "", note: "", children: [] },
+                                                                                                                                                                { id: "b23-cong", genLabel: "分支 23 世", gen: 23, name: "洪聰", spouse: "", note: "", children: [] },
+                                                                                                                                                                { id: "b23-qingyuan", genLabel: "分支 23 世", gen: 23, name: "洪清源", spouse: "", note: "", children: [] }
+                                                                                                                                                              ]
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                              id: "b22-zhizhu", genLabel: "分支 22 世", gen: 22, name: "洪志豬", spouse: "", note: "",
+                                                                                                                                                              children: [
+                                                                                                                                                                {
+                                                                                                                                                                  id: "b23-wanju", genLabel: "分支 23 世", gen: 23, name: "洪萬居", spouse: "", note: "",
+                                                                                                                                                                  children: [
+                                                                                                                                                                    { id: "b24-sifang", genLabel: "分支 24 世", gen: 24, name: "洪四方", spouse: "", note: "", children: [] },
+                                                                                                                                                                    {
+                                                                                                                                                                      id: "b24-wenzhi", genLabel: "分支 24 世", gen: 24, name: "洪文直", spouse: "", note: "",
+                                                                                                                                                                      children: [
+                                                                                                                                                                        { id: "b25-yingji", genLabel: "分支 25 世", gen: 25, name: "洪英記", spouse: "", note: "", children: [] },
+                                                                                                                                                                        { id: "b25-yingyi", genLabel: "分支 25 世", gen: 25, name: "洪英義", spouse: "", note: "", children: [] }
+                                                                                                                                                                      ]
+                                                                                                                                                                    },
+                                                                                                                                                                    { id: "b24-chunzhao", genLabel: "分支 24 世", gen: 24, name: "洪春照", spouse: "", note: "", children: [] }
+                                                                                                                                                                  ]
+                                                                                                                                                                },
+                                                                                                                                                                {
+                                                                                                                                                                  id: "b23-tianding", genLabel: "分支 23 世", gen: 23, name: "洪添丁", spouse: "", note: "",
+                                                                                                                                                                  children: [
+                                                                                                                                                                    {
+                                                                                                                                                                      id: "b24-qingfen", genLabel: "分支 24 世", gen: 24, name: "洪清分", spouse: "", note: "",
+                                                                                                                                                                      children: [
+                                                                                                                                                                        { id: "b25-wenzhang", genLabel: "分支 25 世", gen: 25, name: "洪文樟", spouse: "", note: "", children: [] },
+                                                                                                                                                                        { id: "b25-xinchun", genLabel: "分支 25 世", gen: 25, name: "洪新春", spouse: "", note: "", children: [] },
+                                                                                                                                                                        { id: "b25-wenyu", genLabel: "分支 25 世", gen: 25, name: "洪文裕", spouse: "", note: "", children: [] }
+                                                                                                                                                                      ]
+                                                                                                                                                                    },
+                                                                                                                                                                    { id: "b24-qingshuang", genLabel: "分支 24 世", gen: 24, name: "洪清爽", spouse: "", note: "", children: [] }
+                                                                                                                                                                  ]
+                                                                                                                                                                }
+                                                                                                                                                              ]
+                                                                                                                                                            }
+                                                                                                                                                          ]
+                                                                                                                                                        }
+                                                                                                                                                      ]
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                      id: "b20-simei", genLabel: "分支 20 世", gen: 20, name: "洪思玫", spouse: "", note: "思字輩旁支",
+                                                                                                                                                      children: [
+                                                                                                                                                        {
+                                                                                                                                                          id: "b21-eryi", genLabel: "分支 21 世", gen: 21, name: "洪爾義", spouse: "", note: "",
+                                                                                                                                                          children: [
+                                                                                                                                                            {
+                                                                                                                                                              id: "b22-tu", genLabel: "分支 22 世", gen: 22, name: "洪凸", spouse: "", note: "",
+                                                                                                                                                              children: [{
+                                                                                                                                                                id: "b23-lu-in", genLabel: "分支 23 世", gen: 23, name: "洪祿", spouse: "", note: "入嗣",
+                                                                                                                                                                children: [{
+                                                                                                                                                                  id: "b24-ta-in", genLabel: "分支 24 世", gen: 24, name: "洪塔", spouse: "", note: "",
+                                                                                                                                                                  children: [
+                                                                                                                                                                    { id: "b25-songlin", genLabel: "分支 25 世", gen: 25, name: "洪松林", spouse: "", note: "", children: [] },
+                                                                                                                                                                    { id: "b25-songben", genLabel: "分支 25 世", gen: 25, name: "洪松本", spouse: "", note: "", children: [] },
+                                                                                                                                                                    { id: "b25-jixian", genLabel: "分支 25 世", gen: 25, name: "洪繼賢", spouse: "", note: "", children: [] }
+                                                                                                                                                                  ]
+                                                                                                                                                                }]
+                                                                                                                                                              }]
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                              id: "b22-ming", genLabel: "分支 22 世", gen: 22, name: "洪明", spouse: "", note: "",
+                                                                                                                                                              children: [
+                                                                                                                                                                {
+                                                                                                                                                                  id: "b23-liuqi", genLabel: "分支 23 世", gen: 23, name: "洪流乞", spouse: "", note: "",
+                                                                                                                                                                  children: [
+                                                                                                                                                                    { id: "b24-tianzhi", genLabel: "分支 24 世", gen: 24, name: "洪添枝", spouse: "", note: "", children: [
+                                                                                                                                                                      { id: "b25-jinping", genLabel: "分支 25 世", gen: 25, name: "洪進評", spouse: "", note: "", children: [] },
+                                                                                                                                                                      { id: "b25-jinyi", genLabel: "分支 25 世", gen: 25, name: "洪進益", spouse: "", note: "", children: [] },
+                                                                                                                                                                      { id: "b25-jinzai", genLabel: "分支 25 世", gen: 25, name: "洪進在", spouse: "", note: "", children: [] }
+                                                                                                                                                                    ]},
+                                                                                                                                                                    { id: "b24-jinchai", genLabel: "分支 24 世", gen: 24, name: "洪金釵", spouse: "", note: "", children: [
+                                                                                                                                                                      { id: "b25-jinguo", genLabel: "分支 25 世", gen: 25, name: "洪進國", spouse: "", note: "", children: [] },
+                                                                                                                                                                      { id: "b25-chunyao", genLabel: "分支 25 世", gen: 25, name: "洪春姚", spouse: "", note: "", children: [] }
+                                                                                                                                                                    ]},
+                                                                                                                                                                    { id: "b24-sangpeng", genLabel: "分支 24 世", gen: 24, name: "洪桑蓬", spouse: "", note: "", children: [
+                                                                                                                                                                      { id: "b25-chunlong", genLabel: "分支 25 世", gen: 25, name: "洪春龍", spouse: "", note: "", children: [] },
+                                                                                                                                                                      { id: "b25-chunyuan", genLabel: "分支 25 世", gen: 25, name: "洪春淵", spouse: "", note: "", children: [] }
+                                                                                                                                                                    ]},
+                                                                                                                                                                    { id: "b24-wensen", genLabel: "分支 24 世", gen: 24, name: "洪文森", spouse: "", note: "", children: [] }
+                                                                                                                                                                  ]
+                                                                                                                                                                },
+                                                                                                                                                                {
+                                                                                                                                                                  id: "b23-shuisheng", genLabel: "分支 23 世", gen: 23, name: "洪水盛（明鏡）", spouse: "", note: "",
+                                                                                                                                                                  children: [{ id: "b24-wenwen", genLabel: "分支 24 世", gen: 24, name: "洪文樞", spouse: "", note: "", children: [{ id: "b25-dingxiang", genLabel: "分支 25 世", gen: 25, name: "洪鼎翔", spouse: "", note: "", children: [] }] }]
+                                                                                                                                                                }
+                                                                                                                                                              ]
+                                                                                                                                                            },
+                                                                                                                                                            { id: "b22-shan", genLabel: "分支 22 世", gen: 22, name: "洪山", spouse: "", note: "", children: [{ id: "b23-wuqiu", genLabel: "分支 23 世", gen: 23, name: "洪烏秋", spouse: "", note: "", children: [] }] }
+                                                                                                                                                          ]
+                                                                                                                                                        },
+                                                                                                                                                        { id: "b21-eryin", genLabel: "分支 21 世", gen: 21, name: "洪爾音", spouse: "", note: "", children: [] },
+                                                                                                                                                        { id: "b21-erjian", genLabel: "分支 21 世", gen: 21, name: "洪爾箭", spouse: "", note: "", children: [] },
+                                                                                                                                                        { id: "b21-erduan", genLabel: "分支 21 世", gen: 21, name: "洪爾斷", spouse: "", note: "", children: [] }
+                                                                                                                                                      ]
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                      id: "b20-sixiang", genLabel: "分支 20 世", gen: 20, name: "洪思向", spouse: "張免娘", note: "思字輩・直系", direct: true,
+                                                                                                                                                      children: [
+                                                                                                                                                        {
+                                                                                                                                                          id: "b21-dinghuo", genLabel: "分支 21 世", gen: 21, name: "洪丁活", spouse: "", note: "旁支",
+                                                                                                                                                          children: [
+                                                                                                                                                            { id: "b22-zhiqi-dh", genLabel: "分支 22 世", gen: 22, name: "洪志乞", spouse: "", note: "", children: [
+                                                                                                                                                              { id: "b23-nan", genLabel: "分支 23 世", gen: 23, name: "洪南", spouse: "", note: "", children: [] },
+                                                                                                                                                              { id: "b23-yuanzai", genLabel: "分支 23 世", gen: 23, name: "洪元在", spouse: "", note: "", children: [{ id: "b24-wenbai", genLabel: "分支 24 世", gen: 24, name: "洪文白", spouse: "", note: "", children: [] }] },
+                                                                                                                                                              { id: "b23-tong", genLabel: "分支 23 世", gen: 23, name: "洪銅", spouse: "", note: "", children: [] }
+                                                                                                                                                            ]},
+                                                                                                                                                            { id: "b22-zhilei", genLabel: "分支 22 世", gen: 22, name: "洪志雷", spouse: "", note: "", children: [
+                                                                                                                                                              { id: "b23-chouduo", genLabel: "分支 23 世", gen: 23, name: "洪臭掇", spouse: "", note: "入嗣", children: [
+                                                                                                                                                                { id: "b24-shenglian", genLabel: "分支 24 世", gen: 24, name: "洪生蓮", spouse: "", note: "", children: [] },
+                                                                                                                                                                { id: "b24-biao", genLabel: "分支 24 世", gen: 24, name: "洪標", spouse: "", note: "", children: [] },
+                                                                                                                                                                { id: "b24-shenggen", genLabel: "分支 24 世", gen: 24, name: "洪深根", spouse: "", note: "出嗣", children: [] },
+                                                                                                                                                                { id: "b24-minghui", genLabel: "分支 24 世", gen: 24, name: "洪明輝", spouse: "", note: "", children: [] }
+                                                                                                                                                              ]},
+                                                                                                                                                              { id: "b23-chouben", genLabel: "分支 23 世", gen: 23, name: "洪臭苯", spouse: "", note: "", children: [] },
+                                                                                                                                                              { id: "b23-mafu", genLabel: "分支 23 世", gen: 23, name: "洪媽福", spouse: "", note: "", children: [{ id: "b24-chunzhi", genLabel: "分支 24 世", gen: 24, name: "洪春枝", spouse: "", note: "女招夫", children: [{ id: "b25-jinjia", genLabel: "分支 25 世", gen: 25, name: "洪進家", spouse: "", note: "", children: [] }] }] }
+                                                                                                                                                            ]},
+                                                                                                                                                            { id: "b22-zhijian", genLabel: "分支 22 世", gen: 22, name: "洪志騫", spouse: "", note: "", children: [] }
+                                                                                                                                                          ]
+                                                                                                                                                        },
+                                                                                                                                                        {
+                                                                                                                                                          id: "b21-erju", genLabel: "分支 21 世", gen: 21, name: "洪爾菊", spouse: "", note: "旁支",
+                                                                                                                                                          children: [
+                                                                                                                                                            { id: "b22-zhiqi-ej", genLabel: "分支 22 世", gen: 22, name: "洪志氣", spouse: "", note: "", children: [
+                                                                                                                                                              { id: "b23-fei", genLabel: "分支 23 世", gen: 23, name: "洪菲", spouse: "", note: "", children: [] },
+                                                                                                                                                              { id: "b23-haizei", genLabel: "分支 23 世", gen: 23, name: "洪海賊", spouse: "", note: "", children: [{ id: "b24-ta-ej", genLabel: "分支 24 世", gen: 24, name: "洪塔", spouse: "", note: "", children: [] }] },
+                                                                                                                                                              { id: "b23-lu-out", genLabel: "分支 23 世", gen: 23, name: "洪祿", spouse: "", note: "出嗣", children: [] }
+                                                                                                                                                            ]},
+                                                                                                                                                            { id: "b22-zhilai", genLabel: "分支 22 世", gen: 22, name: "洪志獺", spouse: "", note: "", children: [
+                                                                                                                                                              { id: "b23-chen", genLabel: "分支 23 世", gen: 23, name: "洪趁", spouse: "", note: "", children: [
+                                                                                                                                                                { id: "b24-chu", genLabel: "分支 24 世", gen: 24, name: "洪楚", spouse: "", note: "", children: [
+                                                                                                                                                                  { id: "b25-chengyong", genLabel: "分支 25 世", gen: 25, name: "洪成永", spouse: "", note: "", children: [{ id: "b26-mucun", genLabel: "分支 26 世", gen: 26, name: "洪木村", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                  { id: "b25-chaozong", genLabel: "分支 25 世", gen: 25, name: "洪朝宗", spouse: "", note: "", children: [{ id: "b26-zhongxian", genLabel: "分支 26 世", gen: 26, name: "洪忠賢", spouse: "", note: "", children: [] }, { id: "b26-zhonglong", genLabel: "分支 26 世", gen: 26, name: "洪忠龍", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                  { id: "b25-chaocheng", genLabel: "分支 25 世", gen: 25, name: "洪朝成", spouse: "", note: "", children: [{ id: "b26-jiechang", genLabel: "分支 26 世", gen: 26, name: "洪結常", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                  { id: "b25-chaoxi", genLabel: "分支 25 世", gen: 25, name: "洪朝溪", spouse: "", note: "", children: [{ id: "b26-jiawei-ej", genLabel: "分支 26 世", gen: 26, name: "洪嘉緯", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                  { id: "b25-chaoyuan", genLabel: "分支 25 世", gen: 25, name: "洪朝源", spouse: "", note: "", children: [{ id: "b26-mingzhi", genLabel: "分支 26 世", gen: 26, name: "洪明志", spouse: "", note: "", children: [] }, { id: "b26-mingxu", genLabel: "分支 26 世", gen: 26, name: "洪明旭", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                  { id: "b25-chaolin", genLabel: "分支 25 世", gen: 25, name: "洪朝霖", spouse: "", note: "", children: [] }
+                                                                                                                                                                ]},
+                                                                                                                                                                { id: "b24-zhen", genLabel: "分支 24 世", gen: 24, name: "洪振", spouse: "", note: "", children: [
+                                                                                                                                                                  { id: "b25-qinhong", genLabel: "分支 25 世", gen: 25, name: "洪欽鴻", spouse: "", note: "", children: [] },
+                                                                                                                                                                  { id: "b25-qinzhou", genLabel: "分支 25 世", gen: 25, name: "洪欽洲", spouse: "", note: "", children: [] },
+                                                                                                                                                                  { id: "b25-qinrong", genLabel: "分支 25 世", gen: 25, name: "洪欽榮", spouse: "", note: "", children: [] },
+                                                                                                                                                                  { id: "b25-qinzhen", genLabel: "分支 25 世", gen: 25, name: "洪欽圳", spouse: "", note: "", children: [] }
+                                                                                                                                                                ]}
+                                                                                                                                                              ]},
+                                                                                                                                                              { id: "b23-bo", genLabel: "分支 23 世", gen: 23, name: "洪芠", spouse: "", note: "", children: [
+                                                                                                                                                                { id: "b24-wenlian", genLabel: "分支 24 世", gen: 24, name: "洪文廉", spouse: "", note: "", children: [
+                                                                                                                                                                  { id: "b25-shimin", genLabel: "分支 25 世", gen: 25, name: "洪世民", spouse: "", note: "", children: [] },
+                                                                                                                                                                  { id: "b25-shizu", genLabel: "分支 25 世", gen: 25, name: "洪世族", spouse: "", note: "", children: [] },
+                                                                                                                                                                  { id: "b25-shizhong", genLabel: "分支 25 世", gen: 25, name: "洪世忠", spouse: "", note: "", children: [] },
+                                                                                                                                                                  { id: "b25-shinan", genLabel: "分支 25 世", gen: 25, name: "洪世楠", spouse: "", note: "", children: [] },
+                                                                                                                                                                  { id: "b25-binghuang", genLabel: "分支 25 世", gen: 25, name: "洪炳煌", spouse: "", note: "", children: [] }
+                                                                                                                                                                ]},
+                                                                                                                                                                { id: "b24-wenyao", genLabel: "分支 24 世", gen: 24, name: "洪文要", spouse: "", note: "", children: [{ id: "b25-xianghuai", genLabel: "分支 25 世", gen: 25, name: "洪祥懷", spouse: "", note: "", children: [] }] }
+                                                                                                                                                              ]},
+                                                                                                                                                              { id: "b23-lu-ej", genLabel: "分支 23 世", gen: 23, name: "洪露", spouse: "", note: "", children: [
+                                                                                                                                                                { id: "b24-wanbi", genLabel: "分支 24 世", gen: 24, name: "洪萬閉", spouse: "", note: "", children: [{ id: "b25-hongchuan", genLabel: "分支 25 世", gen: 25, name: "洪宏川", spouse: "", note: "", children: [] }, { id: "b25-musheng", genLabel: "分支 25 世", gen: 25, name: "洪木勝", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                { id: "b24-wansheng", genLabel: "分支 24 世", gen: 24, name: "洪萬生", spouse: "", note: "", children: [{ id: "b25-qiuzhu", genLabel: "分支 25 世", gen: 25, name: "洪秋助", spouse: "", note: "", children: [] }, { id: "b25-qiuming", genLabel: "分支 25 世", gen: 25, name: "洪秋明", spouse: "", note: "", children: [] }] }
+                                                                                                                                                              ]}
+                                                                                                                                                            ]},
+                                                                                                                                                            { id: "b22-zhici", genLabel: "分支 22 世", gen: 22, name: "洪志慈", spouse: "", note: "", children: [
+                                                                                                                                                              { id: "b23-zhang", genLabel: "分支 23 世", gen: 23, name: "洪掌", spouse: "", note: "", children: [] },
+                                                                                                                                                              { id: "b23-ping", genLabel: "分支 23 世", gen: 23, name: "洪平", spouse: "", note: "", children: [] },
+                                                                                                                                                              { id: "b23-an", genLabel: "分支 23 世", gen: 23, name: "洪安", spouse: "", note: "", children: [] }
+                                                                                                                                                            ]}
+                                                                                                                                                          ]
+                                                                                                                                                        },
+                                                                                                                                                        { id: "b21-ergong", genLabel: "分支 21 世", gen: 21, name: "洪爾汞", spouse: "", note: "旁支", children: [] },
+                                                                                                                                                        {
+                                                                                                                                                          id: "b21-erben", genLabel: "分支 21 世", gen: 21, name: "洪爾笨", spouse: "", note: "旁支",
+                                                                                                                                                          children: [
+                                                                                                                                                            { id: "b22-zhiying", genLabel: "分支 22 世", gen: 22, name: "洪志英", spouse: "", note: "", children: [
+                                                                                                                                                              { id: "b23-yunqin", genLabel: "分支 23 世", gen: 23, name: "洪允琴", spouse: "", note: "", children: [{ id: "b24-zicheng", genLabel: "分支 24 世", gen: 24, name: "洪子成", spouse: "", note: "", children: [] }, { id: "b24-cai", genLabel: "分支 24 世", gen: 24, name: "洪財", spouse: "", note: "", children: [] }] },
+                                                                                                                                                              { id: "b23-yunwu", genLabel: "分支 23 世", gen: 23, name: "洪允屋", spouse: "", note: "", children: [{ id: "b24-tianwang", genLabel: "分支 24 世", gen: 24, name: "洪添旺", spouse: "", note: "", children: [
+                                                                                                                                                                { id: "b25-caozhi", genLabel: "分支 25 世", gen: 25, name: "洪草枝", spouse: "", note: "", children: [] },
+                                                                                                                                                                { id: "b25-guocun", genLabel: "分支 25 世", gen: 25, name: "洪國村", spouse: "", note: "", children: [] },
+                                                                                                                                                                { id: "b25-dongci", genLabel: "分支 25 世", gen: 25, name: "洪東賜", spouse: "", note: "", children: [{ id: "b26-jiao", genLabel: "分支 26 世", gen: 26, name: "洪交", spouse: "", note: "", children: [] }, { id: "b26-qing", genLabel: "分支 26 世", gen: 26, name: "洪請", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                { id: "b25-laihua", genLabel: "分支 25 世", gen: 25, name: "洪來華", spouse: "", note: "", children: [{ id: "b26-fengyuan", genLabel: "分支 26 世", gen: 26, name: "洪豐源", spouse: "", note: "", children: [] }] }
+                                                                                                                                                              ]}] }
+                                                                                                                                                            ]},
+                                                                                                                                                            { id: "b22-zhichuan", genLabel: "分支 22 世", gen: 22, name: "洪志川", spouse: "", note: "", children: [
+                                                                                                                                                              { id: "b23-yuntong", genLabel: "分支 23 世", gen: 23, name: "洪允通", spouse: "", note: "", children: [{ id: "b24-jiangna", genLabel: "分支 24 世", gen: 24, name: "洪降納", spouse: "", note: "", children: [
+                                                                                                                                                                { id: "b25-lin", genLabel: "分支 25 世", gen: 25, name: "洪麟", spouse: "", note: "", children: [{ id: "b26-mingfu", genLabel: "分支 26 世", gen: 26, name: "洪明甫", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                { id: "b25-gu", genLabel: "分支 25 世", gen: 25, name: "洪固", spouse: "", note: "", children: [{ id: "b26-yixuan", genLabel: "分支 26 世", gen: 26, name: "洪怡軒", spouse: "", note: "", children: [] }, { id: "b26-yihui", genLabel: "分支 26 世", gen: 26, name: "洪怡暉", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                { id: "b25-zhou", genLabel: "分支 25 世", gen: 25, name: "洪洲", spouse: "", note: "", children: [{ id: "b26-qinghong", genLabel: "分支 26 世", gen: 26, name: "洪慶宏", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                { id: "b25-zong", genLabel: "分支 25 世", gen: 25, name: "洪宗", spouse: "", note: "", children: [{ id: "b26-qingli", genLabel: "分支 26 世", gen: 26, name: "洪慶利", spouse: "", note: "", children: [] }, { id: "b26-qingshun", genLabel: "分支 26 世", gen: 26, name: "洪慶順", spouse: "", note: "", children: [] }, { id: "b26-qingsong", genLabel: "分支 26 世", gen: 26, name: "洪慶頌", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                { id: "b25-zhu", genLabel: "分支 25 世", gen: 25, name: "洪柱", spouse: "", note: "", children: [{ id: "b26-chaoyang", genLabel: "分支 26 世", gen: 26, name: "洪朝陽", spouse: "", note: "", children: [] }, { id: "b26-qingchang", genLabel: "分支 26 世", gen: 26, name: "洪慶昌", spouse: "", note: "", children: [] }] }
+                                                                                                                                                              ]}] },
+                                                                                                                                                              { id: "b23-yungeng", genLabel: "分支 23 世", gen: 23, name: "洪允庚", spouse: "", note: "十八歲歿・降納承嗣", children: [] }
+                                                                                                                                                            ]}
+                                                                                                                                                          ]
+                                                                                                                                                        },
+                                                                                                                                                        {
+                                                                                                                                                          id: "b21-chaoji", genLabel: "分支 21 世", gen: 21, name: "洪朝基", spouse: "", note: "直系", direct: true,
+                                                                                                                                                          children: [
+                                                                                                                                                            { id: "b22-zhitian", genLabel: "分支 22 世", gen: 22, name: "洪志天", spouse: "", note: "旁支", children: [] },
+                                                                                                                                                            {
+                                                                                                                                                              id: "b22-zhibiao", genLabel: "分支 22 世", gen: 22, name: "洪志標", spouse: "", note: "志字輩・直系", direct: true,
+                                                                                                                                                              children: [
+                                                                                                                                                                {
+                                                                                                                                                                  id: "b23-yunde", genLabel: "分支 23 世", gen: 23, name: "洪允德", spouse: "", note: "旁支",
+                                                                                                                                                                  children: [{
+                                                                                                                                                                    id: "b24-mashang", genLabel: "分支 24 世", gen: 24, name: "洪媽賞", spouse: "", note: "",
+                                                                                                                                                                    children: [
+                                                                                                                                                                      { id: "b25-pei", genLabel: "分支 25 世", gen: 25, name: "洪沛", spouse: "", note: "", children: [{ id: "b26-shenxian", genLabel: "分支 26 世", gen: 26, name: "洪伸賢", spouse: "", note: "", children: [] }, { id: "b26-shenzhu", genLabel: "分支 26 世", gen: 26, name: "洪神助", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                      { id: "b25-qiulong", genLabel: "分支 25 世", gen: 25, name: "洪秋龍", spouse: "", note: "", children: [{ id: "b26-yuming", genLabel: "分支 26 世", gen: 26, name: "洪毓銘", spouse: "", note: "", children: [] }, { id: "b26-yujun", genLabel: "分支 26 世", gen: 26, name: "洪毓均", spouse: "", note: "", children: [] }, { id: "b26-yuwei", genLabel: "分支 26 世", gen: 26, name: "洪毓偉", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                      { id: "b25-wu", genLabel: "分支 25 世", gen: 25, name: "洪武", spouse: "", note: "", children: [{ id: "b26-yi", genLabel: "分支 26 世", gen: 26, name: "洪毅", spouse: "", note: "", children: [] }, { id: "b26-yang", genLabel: "分支 26 世", gen: 26, name: "洪陽", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                      { id: "b25-jiangliu", genLabel: "分支 25 世", gen: 25, name: "洪江柳", spouse: "", note: "", children: [] }
+                                                                                                                                                                    ]
+                                                                                                                                                                  }]
+                                                                                                                                                                },
+                                                                                                                                                                { id: "b23-yunwan", genLabel: "分支 23 世", gen: 23, name: "洪允萬", spouse: "", note: "旁支", children: [] },
+                                                                                                                                                                {
+                                                                                                                                                                  id: "n-yungu", genLabel: "分支 23 世", gen: 23, name: "洪允古", spouse: "林阿是", note: "允字輩・三房共祖", direct: true,
+                                                                                                                                                                  children: [
+                                                                                                                                                                    {
+                                                                                                                                                                      id: "n-xianzheng", genLabel: "分支 24 世", gen: 24, name: "洪仙正", spouse: "林丹", note: "長房",
+                                                                                                                                                                      children: [
+                                                                                                                                                                        { id: "n-lihua", genLabel: "分支 25 世", gen: 25, name: "洪麗華", spouse: "李義元", note: "", children: [
+                                                                                                                                                                          { id: "n-yichan", genLabel: "分支 26 世", gen: 26, name: "李伊蟬", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-qingqing", genLabel: "分支 26 世", gen: 26, name: "李青青", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-wanqi", genLabel: "分支 26 世", gen: 26, name: "李婉娸", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-yisong", genLabel: "分支 25 世", gen: 25, name: "洪儀松", spouse: "吳金英", note: "", children: [
+                                                                                                                                                                          { id: "n-jialiang", genLabel: "分支 26 世", gen: 26, name: "洪嘉良", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-mingzhu", genLabel: "分支 26 世", gen: 26, name: "洪明珠", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-weiru", genLabel: "分支 26 世", gen: 26, name: "洪偉儒", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-yiwen", genLabel: "分支 25 世", gen: 25, name: "洪以文", spouse: "", note: "", children: [] },
+                                                                                                                                                                        { id: "n-guozhi", genLabel: "分支 25 世", gen: 25, name: "洪國志", spouse: "張桂華", note: "", children: [
+                                                                                                                                                                          { id: "n-yafang", genLabel: "分支 26 世", gen: 26, name: "洪雅芳", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-junnan", genLabel: "分支 26 世", gen: 26, name: "洪俊男", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]}
+                                                                                                                                                                      ]
+                                                                                                                                                                    },
+                                                                                                                                                                    {
+                                                                                                                                                                      id: "n-xianshang", genLabel: "分支 24 世", gen: 24, name: "洪仙賞", spouse: "陳鉗", note: "二房・直系", direct: true,
+                                                                                                                                                                      children: [
+                                                                                                                                                                        { id: "n-liyun", genLabel: "分支 25 世", gen: 25, name: "陳麗雲", spouse: "莊振照", note: "", children: [
+                                                                                                                                                                          { id: "n-zhihuang", genLabel: "分支 26 世", gen: 26, name: "莊志煌", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-zhihao", genLabel: "分支 26 世", gen: 26, name: "莊志豪", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-zhisheng", genLabel: "分支 26 世", gen: 26, name: "莊志聖", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-liqing", genLabel: "分支 25 世", gen: 25, name: "洪麗卿", spouse: "吳恩全", note: "", children: [
+                                                                                                                                                                          { id: "n-mingxuan", genLabel: "分支 26 世", gen: 26, name: "吳明軒", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-minghua", genLabel: "分支 26 世", gen: 26, name: "吳明華", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        {
+                                                                                                                                                                          id: "n-jinliang", genLabel: "分支 25 世", gen: 25, name: "陳進良", spouse: "鄭玉珍", note: "從母姓陳", direct: true,
+                                                                                                                                                                          children: [
+                                                                                                                                                                            {
+                                                                                                                                                                              id: "n-zhengyu", genLabel: "分支 26 世", gen: 26, name: "陳政宇", spouse: "周毓娟", note: "直系・數位補錄配偶", direct: true,
+                                                                                                                                                                              children: [
+                                                                                                                                                                                { id: "n-xingtong", genLabel: "分支 27 世", gen: 27, name: "陳星彤", spouse: "", note: "數位補錄・總世 44 世", direct: true, children: [] }
+                                                                                                                                                                              ]
+                                                                                                                                                                            },
+                                                                                                                                                                            { id: "n-huiwen", genLabel: "分支 26 世", gen: 26, name: "陳慧玟", spouse: "", note: "", children: [] },
+                                                                                                                                                                            { id: "n-jiawei", genLabel: "分支 26 世", gen: 26, name: "陳佳偉", spouse: "", note: "", children: [] }
+                                                                                                                                                                          ]
+                                                                                                                                                                        },
+                                                                                                                                                                        { id: "n-jinding", genLabel: "分支 25 世", gen: 25, name: "洪進丁", spouse: "", note: "", children: [] }
+                                                                                                                                                                      ]
+                                                                                                                                                                    },
+                                                                                                                                                                    {
+                                                                                                                                                                      id: "n-xiansong", genLabel: "分支 24 世", gen: 24, name: "洪仙送", spouse: "吳玉蒜", note: "三房",
+                                                                                                                                                                      children: [
+                                                                                                                                                                        { id: "n-suxia", genLabel: "分支 25 世", gen: 25, name: "張素霞", spouse: "吳泰吉", note: "", children: [
+                                                                                                                                                                          { id: "n-xiuyun", genLabel: "分支 26 世", gen: 26, name: "吳秀雲", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-xiumei", genLabel: "分支 26 世", gen: 26, name: "吳秀美", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-zhenhui", genLabel: "分支 26 世", gen: 26, name: "吳振輝", spouse: "", note: "", children: [{ id: "n-cilin", genLabel: "分支 27 世", gen: 27, name: "吳慈麟", spouse: "", note: "", children: [] }] },
+                                                                                                                                                                          { id: "n-xiuyu", genLabel: "分支 26 世", gen: 26, name: "吳秀玉", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-fa", genLabel: "分支 25 世", gen: 25, name: "洪發", spouse: "林寶玉", note: "", children: [
+                                                                                                                                                                          { id: "n-yanjun", genLabel: "分支 26 世", gen: 26, name: "洪燕君", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-guoqing", genLabel: "分支 26 世", gen: 26, name: "洪國清", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-guofeng", genLabel: "分支 26 世", gen: 26, name: "洪國峰", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-amin", genLabel: "分支 25 世", gen: 25, name: "洪阿敏", spouse: "", note: "", children: [] },
+                                                                                                                                                                        { id: "n-laijing", genLabel: "分支 25 世", gen: 25, name: "洪來敬", spouse: "劉麗敏", note: "", children: [
+                                                                                                                                                                          { id: "n-yingling", genLabel: "分支 26 世", gen: 26, name: "洪瑩玲", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-ruixia", genLabel: "分支 26 世", gen: 26, name: "洪瑞霞", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-kuan", genLabel: "分支 25 世", gen: 25, name: "洪寬", spouse: "李淳淵", note: "", children: [
+                                                                                                                                                                          { id: "n-shizhang", genLabel: "分支 26 世", gen: 26, name: "李世章", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-yuling", genLabel: "分支 26 世", gen: 26, name: "李玉鈴", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-laifu", genLabel: "分支 25 世", gen: 25, name: "洪來福", spouse: "陳素文", note: "", children: [
+                                                                                                                                                                          { id: "n-qinghua", genLabel: "分支 26 世", gen: 26, name: "洪青樺", spouse: "", note: "", children: [] },
+                                                                                                                                                                          { id: "n-zanzhi", genLabel: "分支 26 世", gen: 26, name: "洪贊智", spouse: "", note: "", children: [] }
+                                                                                                                                                                        ]},
+                                                                                                                                                                        { id: "n-suyun", genLabel: "分支 25 世", gen: 25, name: "洪素雲", spouse: "曾文鵬", note: "", children: [] }
+                                                                                                                                                                      ]
+                                                                                                                                                                    }
+                                                                                                                                                                  ]
+                                                                                                                                                                }
+                                                                                                                                                              ]
+                                                                                                                                                            }
+                                                                                                                                                          ]
+                                                                                                                                                        }
+                                                                                                                                                      ]
+                                                                                                                                                    }
+                                                                                                                                                  ]
+                                                                                                                                                }
+                                                                                                                                              ]
+                                                                                                                                            }
+                                                                                                                                          ]
+                                                                                                                                        }
+                                                                                                                                      ]
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            { id: "g7-hua", genLabel: "大宗 7 世", gen: 7, name: "洪華", spouse: "", note: "旁支", children: [] }
+                          ]
+                        },
+                        { id: "g6-jin", genLabel: "大宗 6 世", gen: 6, name: "洪金", spouse: "", note: "遷浙居住", children: [] }
+                      ]
+                    },
+                    { id: "g5-guyu", genLabel: "大宗 5 世", gen: 5, name: "洪古愚", spouse: "", note: "子孫居歙", children: [] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    // ==============================
+    // 5. DATA: GENERATION POEM (昭穆)
+    // ==============================
+    const POEM_CHARS = [
+      { gen: 19, ch: "純", who: "洪豹生", desc: "分支第 19 世（總世 36 世）。本支先祖洪豹生未用字輩，旁支多有「純」字輩族人。" },
+      { gen: 20, ch: "思", who: "洪思向", matched: true, desc: "分支第 20 世（總世 37 世）。直系先祖「洪思向」完全依照昭穆「思」字輩命名。" },
+      { gen: 21, ch: "爾", who: "洪朝基", desc: "分支第 21 世（總世 38 世）。本支先祖洪朝基未用字輩，其兄弟爾笨、爾菊等皆依「爾」字輩命名。" },
+      { gen: 22, ch: "志", who: "洪志標", matched: true, desc: "分支第 22 世（總世 39 世）。直系先祖「洪志標」完全依照昭穆「志」字輩命名。" },
+      { gen: 23, ch: "允", who: "洪允古", matched: true, desc: "分支第 23 世（總世 40 世）。直系先祖「洪允古」完全依照昭穆「允」字輩命名。" },
+      { gen: 24, ch: "文", who: "洪仙賞", matched: true, desc: "分支第 24 世（總世 41 世）。對應直系先祖「洪仙賞」，自此代起本支多改採現代命名方式。" },
+      { gen: 25, ch: "若", who: "陳進良", matched: true, desc: "分支第 25 世（總世 42 世）。對應直系先祖「陳進良」（從母姓陳）。" },
+      { gen: 26, ch: "德", who: "陳政宇", highlightMe: true, desc: "分支第 26 世（總世 43 世／共普第 67 世）。對應現代成員「陳政宇」（配周毓娟）。" },
+      { gen: 27, ch: "番", who: "陳星彤", highlightMe: true, desc: "分支第 27 世（總世 44 世／共普第 68 世）。對應現代新世代「陳星彤」，為本家族誌獻贈對象。" },
+      { gen: 28, ch: "世", who: "", desc: "分支第 28 世（總世 45 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 29, ch: "景", who: "", desc: "分支第 29 世（總世 46 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 30, ch: "承", who: "", desc: "分支第 30 世（總世 47 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 31, ch: "何", who: "", desc: "分支第 31 世（總世 48 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 32, ch: "調", who: "", desc: "分支第 32 世（總世 49 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 33, ch: "永", who: "", desc: "分支第 33 世（總世 50 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 34, ch: "克", who: "", desc: "分支第 34 世（總世 51 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 35, ch: "明", who: "", desc: "分支第 35 世（總世 52 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 36, ch: "定", who: "", desc: "分支第 36 世（總世 53 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 37, ch: "淑", who: "", desc: "分支第 37 世（總世 54 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 38, ch: "貴", who: "", desc: "分支第 38 世（總世 55 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 39, ch: "和", who: "", desc: "分支第 39 世（總世 56 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 40, ch: "令", who: "", desc: "分支第 40 世（總世 57 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 41, ch: "致", who: "", desc: "分支第 41 世（總世 58 世）。保留給未來後代之昭穆字輩。" },
+      { gen: 42, ch: "祥", who: "", desc: "分支第 42 世（總世 59 世）。保留給未來後代之昭穆字輩。" }
+    ];
+
+    // ==============================
+    // TAB NAVIGATION
+    // ==============================
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // ==============================
+    // RENDER STORIES
+    // ==============================
+    function renderStories() {
+      const container = document.getElementById("storyList");
+      container.innerHTML = STORIES.map((s, idx) => `
+        <article class="story-card ${idx === 0 ? "open" : ""}">
+          <button class="story-header" type="button">
+            <div class="story-header-left">
+              <div class="story-title">${s.title}</div>
+              <div class="story-meta">
+                <span>${s.era}</span>
+                ${s.tags.map(t => `<span class="tag ${t.cls}">${t.label}</span>`).join("")}
+              </div>
+            </div>
+            <span class="story-chevron">▼</span>
+          </button>
+          <div class="story-body">
+            ${s.paragraphs.map(p => `<p>${p}</p>`).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      container.querySelectorAll(".story-header").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.closest(".story-card").classList.toggle("open");
+        });
+      });
+    }
+
+    // ==============================
+    // RENDER MIGRATION MAP
+    // ==============================
+    let currentStopIdx = 0;
+    let mapTimer = null;
+
+    function initMap() {
+      const nodesGroup = document.getElementById("mapNodes");
+      const pillsBox = document.getElementById("mapStepPills");
+      const routeActive = document.getElementById("routeActive");
+      const totalLen = routeActive.getTotalLength();
+      routeActive.style.strokeDasharray = totalLen;
+      routeActive.style.strokeDashoffset = totalLen;
+
+      nodesGroup.innerHTML = MAP_STOPS.map((stop, idx) => {
+        const labelOffsetY = (stop.id === 3) ? -16 : (stop.id === 4 ? 22 : (stop.id === 7 ? -15 : 22));
+        const labelOffsetX = (stop.id === 6) ? -14 : 0;
+        return `
+          <g class="map-node" data-idx="${idx}" transform="translate(${stop.x}, ${stop.y})">
+            <circle class="outer" r="8" fill="#B0852B" stroke="#FFFDF9" stroke-width="2.5" />
+            <text x="0" y="3.5" text-anchor="middle" font-size="9" fill="#FFFDF9" font-weight="bold">${stop.id}</text>
+            <text x="${labelOffsetX}" y="${labelOffsetY}" text-anchor="middle" font-size="12" font-weight="700"
+                  fill="#2C2621" font-family="serif" stroke="#FAF6EF" stroke-width="3" paint-order="stroke">${stop.short}</text>
+          </g>
+        `;
+      }).join("");
+
+      pillsBox.innerHTML = MAP_STOPS.map((stop, idx) => `
+        <button class="step-pill" data-idx="${idx}">${stop.id}. ${stop.short}</button>
+      `).join("");
+
+      nodesGroup.querySelectorAll(".map-node").forEach(g => {
+        g.addEventListener("click", () => {
+          stopMapAnimation();
+          selectMapStop(Number(g.dataset.idx));
+        });
+      });
+
+      pillsBox.querySelectorAll(".step-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopMapAnimation();
+          selectMapStop(Number(btn.dataset.idx));
+        });
+      });
+
+      document.getElementById("btnPlayMap").addEventListener("click", playMapAnimation);
+      document.getElementById("btnResetMap").addEventListener("click", () => {
+        stopMapAnimation();
+        selectMapStop(0);
+      });
+
+      selectMapStop(0);
+    }
+
+    function selectMapStop(idx) {
+      currentStopIdx = idx;
+      const stop = MAP_STOPS[idx];
+      const routeActive = document.getElementById("routeActive");
+      const totalLen = routeActive.getTotalLength();
+      const progress = idx / (MAP_STOPS.length - 1);
+      routeActive.style.transition = "stroke-dashoffset 0.7s ease";
+      routeActive.style.strokeDashoffset = totalLen * (1 - progress);
+
+      document.querySelectorAll(".map-node").forEach((g, i) => {
+        g.classList.toggle("active", i === idx);
+      });
+      document.querySelectorAll(".step-pill").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+      });
+
+      document.getElementById("mapInfoCard").innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <div style="font-family:var(--font-serif); font-size:1.12rem; font-weight:700; color:var(--vermilion);">
+            第 ${stop.id} 站：${stop.name}
+          </div>
+          <span class="tag ${stop.tagCls}">${stop.source}</span>
+        </div>
+        <div style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:8px;">
+          <strong>時代：</strong>${stop.era}　｜　<strong>代表先祖：</strong>${stop.ancestor}
+        </div>
+        <p style="font-size:0.9rem; color:var(--ink-secondary);">${stop.desc}</p>
+      `;
+    }
+
+    function stopMapAnimation() {
+      if (mapTimer) {
+        clearInterval(mapTimer);
+        mapTimer = null;
+      }
+      document.getElementById("btnPlayMap").textContent = "▶ 播放遷徙動畫";
+    }
+
+    function playMapAnimation() {
+      if (mapTimer) {
+        stopMapAnimation();
+        return;
+      }
+      document.getElementById("btnPlayMap").textContent = "⏸ 暫停動畫";
+      let step = currentStopIdx >= MAP_STOPS.length - 1 ? 0 : currentStopIdx;
+      selectMapStop(step);
+      mapTimer = setInterval(() => {
+        step++;
+        if (step >= MAP_STOPS.length) {
+          stopMapAnimation();
+          return;
+        }
+        selectMapStop(step);
+      }, 1700);
+    }
+
+    // ==============================
+    // RENDER 44-GENERATION LINEAGE
+    // ==============================
+    let currentLineageFilter = "all";
+
+    function renderLineage() {
+      const q = document.getElementById("lineageSearch").value.trim().toLowerCase();
+      const listEl = document.getElementById("lineageList");
+
+      const filtered = LINEAGE_DATA.filter(item => {
+        if (currentLineageFilter === "main" && item.type !== "main" && item.type !== "both") return false;
+        if (currentLineageFilter === "branch" && item.type !== "branch" && item.type !== "both") return false;
+        if (currentLineageFilter === "bio" && !item.bioText) return false;
+        if (q) {
+          const hay = `${item.genLabel} ${item.name} ${item.spouse} ${item.note} ${item.bioText || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center; padding:32px; color:var(--ink-muted);">查無符合條件的世系資料</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const badgeCls = item.modern ? "modern" : (item.type === "branch" || item.type === "both" ? "branch" : "");
+        return `
+          <div class="lineage-item ${item.highlight ? "highlight" : ""}">
+            <div class="lineage-row">
+              <div class="lineage-gen-col">
+                <span class="gen-badge ${badgeCls}">${item.genLabel}</span>
+              </div>
+              <div class="lineage-name-col">
+                <span class="lineage-name">${item.name}</span>
+                <span class="lineage-total">總 ${item.total} 世</span>
+              </div>
+              <div class="lineage-spouse-col lineage-spouse">配偶：${item.spouse}</div>
+              <div class="lineage-note-col lineage-note">${item.note}</div>
+              <div class="lineage-action-col">
+                ${item.bioText ? `<button class="bio-toggle" type="button">展開考證</button>` : ""}
+              </div>
+            </div>
+            ${item.bioText ? `
+              <div class="bio-panel">
+                <div style="font-weight:700; margin-bottom:4px;">${item.bioTitle}</div>
+                <div>${item.bioText}</div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".bio-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".lineage-item");
+          const isOpen = card.classList.toggle("bio-open");
+          btn.textContent = isOpen ? "收合考證" : "展開考證";
+        });
+      });
+    }
+
+    document.getElementById("lineageSearch").addEventListener("input", renderLineage);
+    document.querySelectorAll("#lineageFilters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#lineageFilters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLineageFilter = btn.dataset.filter;
+        renderLineage();
+      });
+    });
+
+    // ==============================
+    // INTERACTIVE FAMILY TREE
+    // ==============================
+    let treeData = loadTreeData();
+    let editingNodeId = null;
+
+    function loadTreeData() {
+      try {
+        const saved = localStorage.getItem(TREE_STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_TREE));
+    }
+
+    function saveTreeData() {
+      try {
+        localStorage.setItem(TREE_STORAGE_KEY, JSON.stringify(treeData));
+      } catch (e) {}
+    }
+
+    function findNodeById(node, id) {
+      if (node.id === id) return node;
+      for (const child of (node.children || [])) {
+        const found = findNodeById(child, id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function buildTreeHtml(node, isRoot = false) {
+      const hasChildren = node.children && node.children.length > 0;
+      const defaultCollapsed = hasChildren && !node.direct;
+      const childrenHtml = hasChildren
+        ? `<ul class="tree-ul">${node.children.map(c => buildTreeHtml(c, false)).join("")}</ul>`
+        : "";
+      const genText = node.genLabel || `${node.gen} 世`;
+      const liHtml = `
+        <li class="tree-li ${defaultCollapsed ? "collapsed" : ""}" data-direct="${node.direct ? "1" : "0"}">
+          <div class="node-row">
+            <button type="button" class="tree-toggle ${hasChildren ? "" : "leaf"}" aria-label="展開或收合">${defaultCollapsed ? "＋" : "－"}</button>
+            <div class="node-card ${node.direct ? "direct" : ""}" data-id="${node.id}">
+              <span class="node-gen">${genText}</span>
+              <span class="node-name">${node.name}</span>
+              ${node.spouse ? `<span class="node-spouse">配 ${node.spouse}</span>` : ""}
+              ${node.note ? `<span class="node-note">${node.note}</span>` : ""}
+              ${hasChildren ? `<span class="child-count">${node.children.length}</span>` : ""}
+            </div>
+          </div>
+          ${childrenHtml}
+        </li>
+      `;
+      return isRoot ? `<ul class="tree-ul root-ul">${liHtml}</ul>` : liHtml;
+    }
+
+    function renderTree() {
+      const rootEl = document.getElementById("familyTreeRoot");
+      rootEl.innerHTML = buildTreeHtml(treeData, true);
+      rootEl.querySelectorAll(".node-card").forEach(card => {
+        card.addEventListener("click", () => openNodeModal(card.dataset.id));
+      });
+      rootEl.querySelectorAll(".tree-toggle:not(.leaf)").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const li = btn.closest(".tree-li");
+          const isCollapsed = li.classList.toggle("collapsed");
+          btn.textContent = isCollapsed ? "＋" : "－";
+        });
+      });
+    }
+
+    document.getElementById("btnExpandAll").addEventListener("click", () => {
+      document.querySelectorAll("#familyTreeRoot .tree-li").forEach(li => {
+        li.classList.remove("collapsed");
+        const btn = li.querySelector(":scope > .node-row > .tree-toggle:not(.leaf)");
+        if (btn) btn.textContent = "－";
+      });
+    });
+
+    document.getElementById("btnCollapseAll").addEventListener("click", () => {
+      document.querySelectorAll("#familyTreeRoot .tree-li").forEach((li, idx) => {
+        if (idx === 0) return;
+        const btn = li.querySelector(":scope > .node-row > .tree-toggle:not(.leaf)");
+        if (btn) {
+          li.classList.add("collapsed");
+          btn.textContent = "＋";
+        }
+      });
+    });
+
+    document.getElementById("btnExpandDirect").addEventListener("click", () => {
+      document.querySelectorAll("#familyTreeRoot .tree-li").forEach(li => {
+        const btn = li.querySelector(":scope > .node-row > .tree-toggle:not(.leaf)");
+        if (!btn) return;
+        const isDirect = li.dataset.direct === "1";
+        li.classList.toggle("collapsed", !isDirect);
+        btn.textContent = isDirect ? "－" : "＋";
+      });
+    });
+
+    function openNodeModal(id) {
+      const node = findNodeById(treeData, id);
+      if (!node) return;
+      editingNodeId = id;
+      document.getElementById("modalTitle").textContent = `編輯 ${node.gen} 世・${node.name}`;
+      document.getElementById("editName").value = node.name || "";
+      document.getElementById("editSpouse").value = node.spouse || "";
+      document.getElementById("editNote").value = node.note || "";
+      document.getElementById("childName").value = "";
+      document.getElementById("childSpouse").value = "";
+      document.getElementById("nodeModal").classList.add("open");
+    }
+
+    function closeNodeModal() {
+      document.getElementById("nodeModal").classList.remove("open");
+      editingNodeId = null;
+    }
+
+    document.getElementById("btnCloseModal").addEventListener("click", closeNodeModal);
+    document.getElementById("nodeModal").addEventListener("click", (e) => {
+      if (e.target.id === "nodeModal") closeNodeModal();
+    });
+
+    document.getElementById("btnSaveModal").addEventListener("click", () => {
+      const node = findNodeById(treeData, editingNodeId);
+      if (!node) return;
+      const newName = document.getElementById("editName").value.trim();
+      if (newName) node.name = newName;
+      node.spouse = document.getElementById("editSpouse").value.trim();
+      node.note = document.getElementById("editNote").value.trim();
+
+      const cName = document.getElementById("childName").value.trim();
+      const cSpouse = document.getElementById("childSpouse").value.trim();
+      if (cName) {
+        if (!node.children) node.children = [];
+        node.children.push({
+          id: "n-" + Date.now(),
+          gen: node.gen + 1,
+          name: cName,
+          spouse: cSpouse,
+          note: "新增成員",
+          children: []
+        });
+      }
+
+      saveTreeData();
+      renderTree();
+      closeNodeModal();
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(treeData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hong_genealogy_family_tree.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnImportJson").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.name && parsed.gen) {
+            treeData = parsed;
+            saveTreeData();
+            renderTree();
+            alert("家族樹資料已成功匯入！");
+          } else {
+            alert("JSON 格式不符，請確認檔案來源。");
+          }
+        } catch (err) {
+          alert("讀取檔案失敗，請確認為有效的 JSON 檔案。");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnResetTree").addEventListener("click", () => {
+      if (confirm("確定要恢復為預設的家族樹資料嗎？自行新增的紀錄將被清除。")) {
+        treeData = JSON.parse(JSON.stringify(DEFAULT_TREE));
+        saveTreeData();
+        renderTree();
+      }
+    });
+
+    // ==============================
+    // RENDER GENERATION POEM (昭穆)
+    // ==============================
+    function renderPoem() {
+      const grid = document.getElementById("poemGrid");
+      grid.innerHTML = POEM_CHARS.map((p, idx) => `
+        <div class="poem-cell ${p.matched ? "matched" : ""} ${p.highlightMe ? "highlight-me" : ""}" data-idx="${idx}">
+          <div class="poem-gen">${p.gen} 世</div>
+          <div class="poem-char">${p.ch}</div>
+          <div class="poem-who">${p.who || "－"}</div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".poem-cell").forEach(cell => {
+        cell.addEventListener("click", () => selectPoemCell(Number(cell.dataset.idx)));
+      });
+
+      selectPoemCell(8); // Default select 27世 番 (陳星彤)
+    }
+
+    function selectPoemCell(idx) {
+      const p = POEM_CHARS[idx];
+      document.querySelectorAll(".poem-cell").forEach((c, i) => {
+        c.classList.toggle("selected", i === idx);
+      });
+      document.getElementById("poemDetail").innerHTML = `
+        <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+          <span style="font-family:var(--font-serif); font-size:1.5rem; font-weight:700; color:var(--vermilion);">「${p.ch}」字輩</span>
+          <span style="font-size:0.86rem; font-weight:600; color:var(--ink-secondary);">十九分支第 ${p.gen} 世（總世第 ${p.gen + 17} 世）</span>
+          ${p.who ? `<span class="tag ${p.highlightMe ? "tag-digital" : "tag-paper"}">對應成員：${p.who}</span>` : ""}
+        </div>
+        <p style="font-size:0.9rem; color:var(--ink-secondary);">${p.desc}</p>
+      `;
+    }
+
+    // ==============================
+    // INIT ALL
+    // ==============================
+    renderStories();
+    initMap();
+    renderLineage();
+    renderTree();
+    renderPoem();
+  </script>
+</body>
+</html>
